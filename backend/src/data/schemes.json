@@ -1,0 +1,203 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "department": "Department of Agriculture & Farmers Welfare",
+    "category": "Farmers",
+    "description": "A central-sector income support initiative for eligible landholding farmer families.",
+    "benefits": ["Periodic direct income support", "Funds transferred to the beneficiary bank account"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "occupation", "values": ["farmer", "kisaan", "agriculture"], "label": "Farmer / cultivator status" },
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Eligible landholding farmer family", "Official beneficiary records apply"],
+    "documents": ["Identity proof", "Land ownership records", "Bank account details"],
+    "applicationProcess": ["Check official portal eligibility details", "Complete the required application or verification route", "Use official portal helpdesk for status"],
+    "applicationUrl": "https://pmkisan.gov.in/",
+    "informationSources": [
+      { "title": "Official PM-KISAN portal", "url": "https://pmkisan.gov.in/" },
+      { "title": "Department of Agriculture & Farmers Welfare", "url": "https://agricoop.gov.in/" }
+    ],
+    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Official PM-KISAN portal", "url": "https://pmkisan.gov.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Eligibility is decided by the relevant authority. This platform provides indicative information only."
+  },
+  {
+    "id": "pmjay",
+    "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
+    "department": "National Health Authority",
+    "category": "Health",
+    "description": "Health assurance initiative with hospitalisation benefits for eligible beneficiary families.",
+    "benefits": ["Cashless care at empanelled hospitals", "Coverage under the official scheme rules"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Beneficiary status must be verified", "Coverage and exclusions follow official beneficiary rules"],
+    "documents": ["Identity proof", "Ration or beneficiary documents, if applicable"],
+    "applicationProcess": ["Check beneficiary eligibility on the official portal", "Visit an authorised help point if verification is required", "Carry required identity documents"],
+    "applicationUrl": "https://pmjay.gov.in/",
+    "informationSources": [
+      { "title": "Official PM-JAY website", "url": "https://pmjay.gov.in/" },
+      { "title": "National Health Authority", "url": "https://nha.gov.in/" }
+    ],
+    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Official PM-JAY website", "url": "https://pmjay.gov.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Beneficiary approval and hospital eligibility are determined by authorised authorities."
+  },
+  {
+    "id": "pmuy",
+    "name": "Pradhan Mantri Ujjwala Yojana",
+    "department": "Ministry of Petroleum and Natural Gas",
+    "category": "Women",
+    "description": "An LPG connection initiative for eligible adult women from low-income households.",
+    "benefits": ["Deposit-free LPG connection for eligible beneficiary women", "Connection subject to official programme terms"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "age", "min": 18, "inclusive": true, "label": "Adult applicant" },
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Adult woman applicant", "Household eligibility verified through official rules"],
+    "documents": ["Identity and address proof", "Bank account details", "Additional documents requested by distributor"],
+    "applicationProcess": ["Review eligibility on the official PMUY portal", "Apply through an authorised LPG distributor", "Complete verification and KYC"],
+    "applicationUrl": "https://pmuy.gov.in/",
+    "informationSources": [
+      { "title": "Official PMUY portal", "url": "https://pmuy.gov.in/" },
+      { "title": "Ministry of Petroleum and Natural Gas", "url": "https://petroleum.nic.in/" }
+    ],
+    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Official PMUY portal", "url": "https://pmuy.gov.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Specific household eligibility and benefit availability are determined under current official rules."
+  },
+  {
+    "id": "nsp",
+    "name": "National Scholarship Portal",
+    "department": "Department of Higher Education",
+    "category": "Education",
+    "description": "A portal for discovering and applying to participating central, state and university scholarship schemes.",
+    "benefits": ["Single portal to discover and apply for eligible scholarships", "Scheme-specific benefit amounts vary"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "occupation", "values": ["student"], "label": "Student status" },
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Student status", "Eligibility varies by the selected scholarship"],
+    "documents": ["Identity proof", "Income certificate, if required", "Academic records", "Scheme-specific documents"],
+    "applicationProcess": ["Choose a listed scholarship", "Read that scheme's official notice", "Apply through the National Scholarship Portal"],
+    "applicationUrl": "https://scholarships.gov.in/",
+    "informationSources": [
+      { "title": "National Scholarship Portal", "url": "https://scholarships.gov.in/" },
+      { "title": "Department of Higher Education", "url": "https://education.gov.in/" }
+    ],
+    "verification": { "status": "verified", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "National Scholarship Portal", "url": "https://scholarships.gov.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Individual scholarships have separate eligibility rules and deadlines."
+  },
+  {
+    "id": "digilocker",
+    "name": "DigiLocker",
+    "department": "MeitY / Ministry of Electronics and Information Technology",
+    "category": "Citizen Services",
+    "description": "Official digital document wallet for issuing and storing government-issued digital documents.",
+    "benefits": ["Secure access to linked digital documents", "Document sharing through an official platform"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Any citizen can check the official eligibility and registration process"],
+    "documents": ["Mobile number", "Identity details where required for linked services"],
+    "applicationProcess": ["Open the official DigiLocker website or app", "Sign up using the official process", "Link supported documents"],
+    "applicationUrl": "https://www.digilocker.gov.in/",
+    "informationSources": [
+      { "title": "Official DigiLocker portal", "url": "https://www.digilocker.gov.in/" }
+    ],
+    "verification": { "status": "verified", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Official DigiLocker portal", "url": "https://www.digilocker.gov.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Document acceptance depends on the organisation requesting the document."
+  },
+  {
+    "id": "mudra",
+    "name": "Pradhan Mantri MUDRA Yojana",
+    "department": "Department of Financial Services",
+    "category": "Self-employment",
+    "description": "Credit support framework for eligible non-corporate small and micro-enterprises through participating lenders.",
+    "benefits": ["Access to MUDRA loans through eligible lending institutions", "Categories and limits follow official programme rules"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "occupation", "values": ["self-employed", "business", "entrepreneur", "micro enterprise"], "label": "Small / micro enterprise status" },
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Income-generating micro / small business activity", "Approval subject to lender assessment"],
+    "documents": ["Identity proof", "Address proof", "Business-related documents", "Additional lender documents"],
+    "applicationProcess": ["Review the official MUDRA programme overview", "Approach an eligible bank or lending institution", "Submit the lender's required application and documents"],
+    "applicationUrl": "https://www.mudra.org.in/",
+    "informationSources": [
+      { "title": "Official MUDRA website", "url": "https://www.mudra.org.in/" },
+      { "title": "Department of Financial Services", "url": "https://financialservices.gov.in/" }
+    ],
+    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Official MUDRA website", "url": "https://www.mudra.org.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Loan sanction and terms are decided by participating lenders."
+  },
+  {
+    "id": "one-stop-centre",
+    "name": "One Stop Centre Scheme",
+    "department": "Ministry of Women and Child Development",
+    "category": "Women",
+    "description": "Support services for women affected by violence, subject to local programme availability.",
+    "benefits": ["Integrated support and assistance", "Medical, legal, police and counselling support through participating centres"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "state", "states": ["All India"], "label": "Geographical coverage" }
+    ]},
+    "eligibilitySummary": ["Women affected by violence seeking assistance", "Services should be confirmed with the local centre"],
+    "documents": ["Identity proof, if available", "No applicant should be denied emergency help solely for lack of documents"],
+    "applicationProcess": ["Find the nearest official One Stop Centre", "Contact the centre through its published channel", "Describe the immediate support needed"],
+    "applicationUrl": "https://wcd.gov.in/schemes/one-stop-centre-scheme-1",
+    "informationSources": [
+      { "title": "Ministry of Women and Child Development", "url": "https://wcd.gov.in/schemes/one-stop-centre-scheme-1" }
+    ],
+    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Official One Stop Centre scheme page", "url": "https://wcd.gov.in/schemes/one-stop-centre-scheme-1", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Active",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "For immediate danger, contact local emergency services. This is not an emergency response service."
+  },
+  {
+    "id": "delhi-ladli",
+    "name": "Delhi Ladli Scheme",
+    "department": "Women and Child Development Department, Government of NCT of Delhi",
+    "category": "Education",
+    "description": "A Delhi government scheme supporting qualifying girl children through educational milestones.",
+    "benefits": ["Deposits or benefits may apply at designated milestones under current scheme rules"],
+    "eligibility": { "type": "AND", "label": "Core profile criteria", "conditions": [
+      { "type": "state", "states": ["Delhi", "NCT of Delhi"], "label": "Delhi resident requirement" }
+    ]},
+    "eligibilitySummary": ["Government of Delhi eligibility rules apply", "Admission and milestone details require official verification"],
+    "documents": ["Birth certificate", "Residence proof", "Identity and bank documents", "Additional documents specified by Delhi authorities"],
+    "applicationProcess": ["Check the latest Delhi department notice", "Apply through the designated official department or portal", "Complete verification and milestone documentation"],
+    "applicationUrl": null,
+    "informationSources": [
+      { "title": "Women and Child Development Department, Delhi", "url": "https://wcd.delhi.gov.in/" }
+    ],
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
+      { "title": "Delhi WCD department", "url": "https://wcd.delhi.gov.in/", "checkedAt": "2026-12-10" }
+    ]},
+    "status": "Limited / review",
+    "lastCheckedAt": "2026-12-10",
+    "disclaimer": "Illustrative record; current eligibility and application procedures must be confirmed with the Delhi department."
+  }
+]
