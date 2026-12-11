@@ -1,59 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import {
-  Bookmark, Check, ChevronRight, CircleAlert, HeartHandshake, Languages, Menu,
+  Bookmark, Check, ChevronRight, CircleAlert, HeartHandshake,
   Search, ShieldCheck, Sparkles, Trash2, X,
 } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
+import { Navbar } from './components/Navbar';
+import { Brand } from './components/Brand';
+import { Mohar } from './components/MoharMascot';
+import { LoadingState } from './components/LoadingState';
+import { useReveal } from './hooks/useReveal';
 import { api } from './services/api';
 import type { EligibilityResult, Profile, Scheme } from './types';
 
-function Brand() {
-  return (
-    <Link className="brand" to="/" aria-label="SchemeSaathi home">
-      <span className="brand-mark">स</span>
-      <span>Scheme<span>Saathi</span></span>
-    </Link>
-  );
-}
-
-function Navbar() {
-  const { language, setLanguage } = useApp();
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="navbar">
-      <Brand />
-      <button className="icon-button menu-button" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
-        {open ? <X /> : <Menu />}
-      </button>
-      <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-        <Link to="/discover" onClick={() => setOpen(false)}>Discover</Link>
-        <Link to="/saved" onClick={() => setOpen(false)}>Aapka Jhola</Link>
-        <label className="language-select">
-          <Languages size={16} />
-          <select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label="Language">
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-            <option value="hinglish">Hinglish</option>
-          </select>
-        </label>
-      </nav>
-    </header>
-  );
-}
-
-function Mohar({ small = false }: { small?: boolean }) {
-  return (
-    <div className={small ? 'mohar small' : 'mohar'} role="img" aria-label="Mohar mascot">
-      <div className="mohar-ear left" /><div className="mohar-ear right" />
-      <div className="mohar-face"><span className="mohar-eye left" /><span className="mohar-eye right" /><span className="mohar-smile" /></div>
-      <div className="mohar-crown">★</div>
-    </div>
-  );
-}
 
 function Home() {
   const [featured, setFeatured] = useState<Scheme[]>([]);
+  const featuredRef = useReveal<HTMLElement>();
+  const privacyRef = useReveal<HTMLElement>();
   useEffect(() => { api.schemes().then((items) => setFeatured(items.slice(0, 3))).catch(() => setFeatured([])); }, []);
   return (
     <main>
@@ -78,12 +42,12 @@ function Home() {
         <div><span>3</span><strong>Explore</strong><small>Possible matches</small></div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section reveal" ref={featuredRef}>
         <div className="section-heading"><div><span className="eyebrow">Explore</span><h2>Featured schemes</h2></div><Link to="/discover">View all <ChevronRight size={16} /></Link></div>
         <div className="scheme-grid">{featured.map((scheme) => <SchemeCard key={scheme.id} scheme={scheme} />)}</div>
       </section>
 
-      <section className="privacy-band">
+      <section className="privacy-band reveal" ref={privacyRef}>
         <div className="privacy-icon"><ShieldCheck /></div>
         <div><h2>Your situation stays in your control</h2><p>Profile saving is optional and uses this browser only. Nothing is sent to an AI provider in mock mode. No Aadhaar, PAN, bank passwords or document uploads are requested.</p></div>
         <button className="text-button" onClick={() => document.getElementById('privacy')?.scrollIntoView()}>Privacy details</button>
@@ -244,7 +208,7 @@ function SchemeDetails() {
     } catch (e) { setError((e as Error).message); }
   }
   if (error) return <main className="page"><div className="error-banner">{error}</div></main>;
-  if (!scheme) return <main className="page"><div className="loading">Loading scheme…</div></main>;
+  if (!scheme) return <main className="page"><LoadingState label="Loading scheme" /></main>;
   const saved = savedIds.includes(scheme.id);
   return (
     <main className="page details-page">
@@ -330,17 +294,26 @@ function Footer() {
 }
 
 function AppRoutes() {
+  const location = useLocation();
   return (
     <>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/discover" element={<Discover />} />
-        <Route path="/scheme/:id" element={<SchemeDetails />} />
-        <Route path="/saved" element={<SavedSchemes />} />
-        <Route path="/compare" element={<ComparePage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <div className="route-transition" key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/discover" element={<Discover />} />
+          <Route path="/scheme/:id" element={<SchemeDetails />} />
+          <Route path="/saved" element={<SavedSchemes />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="*" element={
+            <main className="page not-found">
+              <span className="eyebrow">404</span>
+              <h1>This page could not be found.</h1>
+              <Link className="primary-button" to="/">Return home</Link>
+            </main>
+          } />
+        </Routes>
+      </div>
       <Footer />
     </>
   );
