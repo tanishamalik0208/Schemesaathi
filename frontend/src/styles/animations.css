@@ -1,0 +1,29 @@
+.route-transition { animation: route-enter var(--duration-slow) var(--ease-standard) both; }
+.hero-copy { animation: reveal-up 850ms var(--ease-standard) 80ms both; }
+.hero-art { animation: reveal-up 850ms var(--ease-standard) 220ms both; }
+.hero h1 { animation: headline-reveal 950ms var(--ease-standard) 130ms both; }
+.scheme-card { animation: card-enter 520ms var(--ease-standard) both; }
+.scheme-card:nth-child(2) { animation-delay: 70ms; }
+.scheme-card:nth-child(3) { animation-delay: 140ms; }
+.scheme-card:nth-child(4) { animation-delay: 210ms; }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 650ms var(--ease-standard), transform 650ms var(--ease-standard); }
+.reveal.revealed { opacity: 1; transform: none; }
+.stamp { animation: stamp-in 520ms cubic-bezier(.2,.9,.3,1.2) 100ms both; }
+.mohar { animation: gentle-float 5s ease-in-out infinite alternate; }
+
+@keyframes route-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes headline-reveal { from { opacity: 0; transform: translateY(16px); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes card-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes stamp-in { from { opacity: 0; transform: scale(.82) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(-3deg); } }
+@keyframes gentle-float { to { transform: translateY(-8px) rotate(.5deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
