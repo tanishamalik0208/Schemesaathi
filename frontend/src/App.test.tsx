@@ -5,6 +5,11 @@ import App from './App';
 describe('SchemeSaathi UI', () => {
   beforeEach(() => {
     localStorage.clear();
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('renders the landing page and primary action', async () => {
@@ -12,6 +17,16 @@ describe('SchemeSaathi UI', () => {
     expect(screen.getByRole('heading', { name: /Government schemes made simpler/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Find My Schemes/i })).toBeInTheDocument();
     await waitFor(() => expect(screen.getAllByText(/scheme/i).length).toBeGreaterThan(0));
+  });
+
+  it('resets scroll position when navigating to another route', async () => {
+    const scrollTo = vi.mocked(window.scrollTo);
+    render(<MemoryRouter><App /></MemoryRouter>);
+    scrollTo.mockClear();
+
+    fireEvent.click(screen.getByRole('link', { name: /Find My Schemes/i }));
+
+    await waitFor(() => expect(scrollTo).toHaveBeenLastCalledWith(0, 0));
   });
 
   it('sends a chat message and extracts only explicit mock details', async () => {
