@@ -9,9 +9,11 @@ import { Navbar } from './components/Navbar';
 import { Brand } from './components/Brand';
 import { Mohar } from './components/MoharMascot';
 import { LoadingState } from './components/LoadingState';
+import { ProfileForm } from './components/ProfileForm';
+import { SaathiNotes } from './components/SaathiNotes';
 import { useReveal } from './hooks/useReveal';
 import { api } from './services/api';
-import type { EligibilityResult, Profile, Scheme } from './types';
+import type { EligibilityResult, Scheme } from './types';
 
 
 function Home() {
@@ -97,7 +99,7 @@ function SchemeCard({ scheme, onCompare }: { scheme: Scheme; onCompare?: (id: st
 }
 
 function Discover() {
-  const { profile, setProfile, clearProfile } = useApp();
+  const { profile, clearProfile, mergeExtractedProfile } = useApp();
   const [schemes, setSchemes] = useState<Scheme[]>([]);
   const [categories, setCategories] = useState<string[]>(['All']);
   const [search, setSearch] = useState('');
@@ -111,6 +113,7 @@ function Discover() {
   const [error, setError] = useState('');
   const [results, setResults] = useState<Array<{ schemeId: string; name: string; verification: string; result: EligibilityResult }> | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [mobilePanel, setMobilePanel] = useState<'form' | 'notes'>('notes');
 
   useEffect(() => {
     api.categories().then(setCategories).catch(() => setCategories(['All']));
@@ -132,8 +135,8 @@ function Discover() {
     setLoading(true);
     try {
       const extracted = await api.extract(text);
-      setProfile({ ...profile, ...extracted.profile });
-      setMessages((items) => [...items, { from: 'bot', text: extracted.missing.length ? `I understood some details. Please confirm or complete the profile. Missing: ${extracted.missing.join(', ')}.` : 'Your profile is complete. Review it below before assessing schemes.' }]);
+      mergeExtractedProfile(extracted.profile, extracted.unconfirmed);
+      setMessages((items) => [...items, { from: 'bot', text: extracted.missing.length ? `Demo mode — simulated profile extraction. I noted explicit details only. Missing: ${extracted.missing.join(', ')}. Please review the values in Saathi's Notes.` : 'Demo mode — simulated profile extraction. Review the details in Saathi\'s Notes before assessing schemes.' }]);
     } catch (e) {
       setMessages((items) => [...items, { from: 'bot', text: 'The chat extractor is unavailable. You can still use the manual profile form.' }]);
       setError((e as Error).message);
@@ -149,10 +152,6 @@ function Discover() {
     finally { setLoading(false); }
   }
 
-  function updateProfile(field: keyof Profile, value: string | number | undefined) {
-    setProfile({ ...profile, [field]: value });
-  }
-
   return (
     <main className="page discover-page">
       <section className="discovery-layout">
@@ -160,25 +159,53 @@ function Discover() {
           <span className="eyebrow">Saathi chat</span>
           <h1>Tell us what you need</h1>
           <div className="chat-panel">
+            <div className="demo-banner"><span>Demo mode</span> — simulated profile extraction.</div>
             <div className="chat-messages" aria-live="polite">
+              {messages.length === 1 && (
+                <div className="chat-suggestions" aria-label="Conversation starters">
+                  <button type="button" onClick={() => setChatText("I'm a student from Delhi looking for financial support for education.")}>Education support</button>
+                  <button type="button" onClick={() => setChatText("I'm a 30 year old farmer from Maharashtra.")}>Farmer support</button>
+                  <button type="button" onClick={() => setChatText("I am a 25 year old self-employed person from Karnataka.")}>Self-employment support</button>
+                </div>
+              )}
               {messages.map((message, index) => <div className={`chat-message ${message.from}`} key={index}>{message.from === 'bot' && <Mohar small />}<p>{message.text}</p></div>)}
+              {loading && <div className="chat-loading"><Mohar small /><LoadingState label="Reading your message" /></div>}
             </div>
             <form className="chat-input" onSubmit={sendChat}>
-              <input value={chatText} onChange={(event) => setChatText(event.target.value)} placeholder="Example: I am a 20 year old student from Delhi" aria-label="Describe your situation" />
-              <button className="primary-button" disabled={loading}>Send</button>
+              <textarea
+                value={chatText}
+                onChange={(event) => setChatText(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.shiftKey) {
+                    event.preventDefault();
+                    if (!loading && chatText.trim()) event.currentTarget.form?.requestSubmit();
+                  }
+                }}
+                placeholder="Example: I am a 20 year old student from Delhi"
+                aria-label="Describe your situation"
+                rows={2}
+              />
+              <button className="primary-button" type="submit" disabled={loading || !chatText.trim()}>{loading ? 'Reading...' : 'Send'}</button>
             </form>
+            <button type="button" className="text-button chat-clear" onClick={() => { setMessages([{ from: 'bot', text: 'Namaste! Tell me about yourself, your age, location and what kind of support you need.' }]); clearProfile(); setResults(null); setError(''); }}><Trash2 size={14} /> Clear conversation</button>
           </div>
         </div>
         <aside className="profile-panel">
           <div className="panel-heading"><div><span className="eyebrow">Saathi's Notes</span><h2>Your profile</h2></div><button className="text-button" onClick={clearProfile}><Trash2 size={15} /> Clear</button></div>
-          <form className="profile-form" onSubmit={(event) => { event.preventDefault(); evaluate(); }}>
-            <label>Age<input type="number" min="1" max="120" value={profile.age ?? ''} onChange={(event) => updateProfile('age', event.target.value ? Number(event.target.value) : undefined)} /></label>
-            <label>State<input value={profile.state ?? ''} onChange={(event) => updateProfile('state', event.target.value || undefined)} placeholder="Delhi" /></label>
-            <label>Occupation<select value={profile.occupation ?? ''} onChange={(event) => updateProfile('occupation', event.target.value || undefined)}><option value="">Select</option><option>student</option><option>farmer</option><option>self-employed</option><option>employed</option><option>unemployed</option></select></label>
-            <label>Education<select value={profile.education ?? ''} onChange={(event) => updateProfile('education', event.target.value || undefined)}><option value="">Select</option><option>School</option><option>Student</option><option>Graduate</option><option>Postgraduate</option></select></label>
-            <label>Annual family income (₹)<input type="number" min="0" value={profile.annualIncome ?? ''} onChange={(event) => updateProfile('annualIncome', event.target.value ? Number(event.target.value) : undefined)} /></label>
-            <button className="primary-button full" disabled={loading}>Assess schemes</button>
-          </form>
+          <div className="notes-mobile-tabs" role="tablist" aria-label="Profile panel">
+            <button type="button" role="tab" aria-selected={mobilePanel === 'form'} onClick={() => setMobilePanel('form')}>Edit profile</button>
+            <button type="button" role="tab" aria-selected={mobilePanel === 'notes'} onClick={() => setMobilePanel('notes')}>Saathi's Notes</button>
+          </div>
+          <div className={mobilePanel === 'form' ? 'profile-mobile active' : 'profile-mobile'}>
+            <ProfileForm onAssess={evaluate} />
+          </div>
+          <div className={mobilePanel === 'notes' ? 'notes-mobile active' : 'notes-mobile'}>
+            <SaathiNotes onEdit={() => setMobilePanel('form')} />
+          </div>
+          <details className="privacy-details">
+            <summary>Privacy information</summary>
+            <p>Only profile details you provide are used for matching. In demo mode, extraction is simulated locally and no real AI service is used. If external extraction is enabled later, conversational text may be sent to the configured provider.</p>
+          </details>
         </aside>
       </section>
 
