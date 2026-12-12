@@ -81,7 +81,7 @@
         "publisher": "Department of Women and Child Development, Government of NCT of Delhi",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Delhi Lakhpati Bitiya Scheme: Frequently Asked Questions under Delhi Lakhpati Bitiya Scheme"
+          "Income ceiling, Delhi residence, birth and application requirements"
         ]
       },
       {
@@ -91,7 +91,7 @@
         "publisher": "Department of Women and Child Development, Government of NCT of Delhi",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Delhi Lakhpati Bitiya Scheme: Delhi Lakhpati Bitiya Scheme — Department of Women and Child Development, Delhi"
+          "Department scheme overview and current scheme status"
         ]
       },
       {
@@ -101,7 +101,7 @@
         "publisher": "Department of Women and Child Development, Government of NCT of Delhi",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Delhi Lakhpati Bitiya Scheme: Delhi Gazette — Delhi Lakhpati Bitiya Scheme Rules"
+          "Gazette rules, benefit amounts and milestone requirements"
         ]
       }
     ],
@@ -180,22 +180,22 @@
     "sources": [
       {
         "id": "pm-usp-csss-source-1",
-        "title": "PM-USP CSSS FAQs 2025-26 — Ministry of Education",
-        "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf",
+        "title": "PM-USP CSSS FAQ — National Scholarship Portal",
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf",
         "publisher": "Department of Higher Education, Ministry of Education, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students: PM-USP CSSS FAQs 2025-26 — Ministry of Education"
+          "Benefit amounts, income ceiling, degree-course and application eligibility details"
         ]
       },
       {
         "id": "pm-usp-csss-source-2",
-        "title": "PM-USP CSSS Guidelines — applicable from academic year 2022-23 onwards",
-        "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines_updated.pdf",
+        "title": "PM-USP CSSS Guidelines — National Scholarship Portal",
+        "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
         "publisher": "Department of Higher Education, Ministry of Education, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students: PM-USP CSSS Guidelines — applicable from academic year 2022-23 onwards"
+          "Official eligibility, renewal and application guidelines"
         ]
       },
       {
@@ -205,7 +205,7 @@
         "publisher": "Department of Higher Education, Ministry of Education, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students: National Scholarship Portal — All Scholarships / Academic Year 2026-27"
+          "2026-27 PM-USP CSSS listing and application-window announcement"
         ]
       }
     ],
@@ -215,7 +215,7 @@
     },
     "schemeStatus": "active",
     "statusNote": "The National Scholarship Portal listing showed the 2026-27 student application window open through 31 December 2026 when checked.",
-    "officialApplicationUrlSourceId": "pm-usp-csss-source-1",
+    "officialApplicationUrlSourceId": "pm-usp-csss-source-3",
     "applicationWindow": "open",
     "applicationAvailability": "available",
     "unknownFields": [
@@ -295,7 +295,7 @@
         "publisher": "Ministry of Petroleum and Natural Gas, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Ujjwala Yojana (PMUY): PMUY — New Ujjwala 2.0 Connection"
+          "New Ujjwala 2.0 application route, age, household LPG and document requirements"
         ]
       },
       {
@@ -305,7 +305,7 @@
         "publisher": "Ministry of Petroleum and Natural Gas, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Ujjwala Yojana (PMUY): PMUY — About and Eligibility Criteria"
+          "Adult-woman, poor-household and deprivation-declaration eligibility"
         ]
       },
       {
@@ -315,7 +315,7 @@
         "publisher": "Ministry of Petroleum and Natural Gas, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Ujjwala Yojana (PMUY): PMUY — Frequently Asked Questions"
+          "Application, KYC, distributor and document-process FAQ"
         ]
       }
     ],
@@ -396,7 +396,7 @@
         "publisher": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Kisan Samman Nidhi (PM-KISAN): PM-KISAN official portal"
+          "Current official portal, beneficiary status, eKYC and 24th installment information"
         ]
       },
       {
@@ -406,7 +406,7 @@
         "publisher": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for Pradhan Mantri Kisan Samman Nidhi (PM-KISAN): PM-KISAN Scheme Operational Guidelines (revised 29 March 2020)"
+          "Income support, landholding, family definition and exclusion rules"
         ]
       }
     ],
@@ -496,44 +496,45 @@
         "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1",
         "title": "Annual Report 2025-26 — PM YASASVI Post-Matric Scholarship, Ministry of Social Justice and Empowerment",
         "url": "https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf",
-        "publisher": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+        "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi: Annual Report 2025-26 — PM YASASVI Post-Matric Scholarship, Ministry of Social Justice and Empowerment"
+          "Annual-report purpose, income ceiling and allowance range"
         ]
       },
       {
         "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-2",
         "title": "National Scholarship Portal — Delhi schemes, Academic Year 2026-27",
         "url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=76",
-        "publisher": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+        "publisher": "Department of Higher Education, Ministry of Education, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi: National Scholarship Portal — Delhi schemes, Academic Year 2026-27"
+          "Delhi-specific 2026-27 listing and application-window announcement"
         ]
       },
       {
         "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-3",
         "title": "Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi — Services and Schemes",
         "url": "https://scstwelfare.delhi.gov.in/scstwelfare/services-schemes",
-        "publisher": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+        "publisher": "Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi: Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi — Services and Schemes"
+          "Delhi department scheme and services listing"
         ]
       }
     ],
     "verification": {
-      "status": "verified",
+      "status": "needs_review",
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The NSP Delhi listing showed the 2026-27 application window open through 15 February 2027 when checked. The Ministry's 2025-26 Annual Report states the income ceiling and allowance range; confirm current Delhi-specific instructions before applying.",
-    "officialApplicationUrlSourceId": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1",
+    "statusNote": "The NSP Delhi listing showed the 2026-27 application window open through 15 February 2027 when checked. The Ministry annual report could not be retrieved during the current check.",
+    "officialApplicationUrlSourceId": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-2",
     "applicationWindow": "open",
     "applicationAvailability": "available",
     "unknownFields": [
-      "Current application-window dates"
+      "Income ceiling and allowance range from the inaccessible annual report",
+      "Current Delhi-specific instructions"
     ]
   },
   {
@@ -599,11 +600,11 @@
       {
         "id": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-1",
         "title": "Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students — Guidelines (as amended from 2023-24)",
-        "url": "https://www.socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf",
+        "url": "https://socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf",
         "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students — Guidelines (as amended from 2023-24)"
+          "Eligibility income ceiling, course and institution requirements"
         ]
       },
       {
@@ -613,7 +614,7 @@
         "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: Annual Report 2025-26 — PM YASASVI Top Class College Education"
+          "Annual-report scheme purpose and benefit structure"
         ]
       },
       {
@@ -623,31 +624,32 @@
         "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: Department of Social Justice and Empowerment — 2026-27 Top Class College institution/slot notice"
+          "2026-27 institution and slot update"
         ]
       },
       {
         "id": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-4",
         "title": "National Scholarship Portal — All Scholarships, Academic Year 2026-27",
         "url": "https://scholarships.gov.in/All-Scholarships",
-        "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+        "publisher": "Department of Higher Education, Ministry of Education, Government of India",
         "checkedAt": "2026-12-12",
         "supportedClaims": [
-          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: National Scholarship Portal — All Scholarships, Academic Year 2026-27"
+          "2026-27 Top Class College listing and application-window announcement"
         ]
       }
     ],
     "verification": {
-      "status": "verified",
+      "status": "needs_review",
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The Ministry published a 2026-27 institution/slot update in July 2026. The NSP listing showed the 2026-27 application window open through 31 December 2026 when checked.",
-    "officialApplicationUrlSourceId": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-1",
+    "statusNote": "The NSP listing showed the 2026-27 application window open through 31 December 2026 when checked. Ministry guidelines and institution notice could not be retrieved during the current check.",
+    "officialApplicationUrlSourceId": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-4",
     "applicationWindow": "open",
     "applicationAvailability": "available",
     "unknownFields": [
-      "Current application-window dates"
+      "Income ceiling and benefit rules from inaccessible Ministry sources",
+      "Current institution and slot list"
     ]
   },
   {
@@ -815,7 +817,7 @@
       "Complete GP/ULB, district committee and screening committee verification."
     ],
     "officialApplicationUrl": "https://pmvishwakarma.gov.in/",
-    "officialApplicationUrlSourceId": "pm-vishwakarma-source-1",
+    "officialApplicationUrlSourceId": "pm-vishwakarma-source-2",
     "sources": [
       {
         "id": "pm-vishwakarma-source-1",

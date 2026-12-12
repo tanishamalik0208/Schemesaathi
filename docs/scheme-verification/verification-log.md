@@ -6,11 +6,11 @@ Checked on 2026-12-12. This log records official government sources inspected fo
 
 | Verification status | Count |
 | --- | ---: |
-| Verified | 8 |
-| Needs review | 0 |
+| Verified | 6 |
+| Needs review | 2 |
 | Demo | 0 |
 
-All eight records are marked `verified` because they have relevant official government sources checked on 2026-12-12. `verified` does not mean every possible field is confirmed; uncertain details remain explicit.
+Six records are marked `verified`. Two PM YASASVI records are `needs_review` because the relevant Ministry source URLs returned server errors during the current check. `verified` does not mean every possible field is confirmed; uncertain details remain explicit.
 
 ## 1. Delhi Lakhpati Bitiya Scheme
 
@@ -25,7 +25,7 @@ All eight records are marked `verified` because they have relevant official gove
 ## 2. PM-USP Central Sector Scheme of Scholarship for College and University Students
 
 - Department: Department of Higher Education, Ministry of Education
-- Sources: [FAQ](https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf), [guidelines](https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines_updated.pdf), [NSP listing](https://scholarships.gov.in/All-Scholarships)
+- Sources: [FAQ](https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf), [guidelines](https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf), [NSP listing](https://scholarships.gov.in/All-Scholarships)
 - Date checked: 2026-12-12
 - Details verified: Benefit amounts, income ceiling, degree-course conditions, application route, and 2026-27 application-window announcement.
 - Details not verified: Board-percentile and institution-recognition details for each applicant.
@@ -57,20 +57,20 @@ All eight records are marked `verified` because they have relevant official gove
 - Department: Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi
 - Sources: [annual report](https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf), [NSP Delhi listing](https://scholarships.gov.in/allschemesdomicile?stateidschems=76), [Delhi department page](https://scstwelfare.delhi.gov.in/scstwelfare/services-schemes)
 - Date checked: 2026-12-12
-- Details verified: Delhi-specific listing, income ceiling, allowance range, and 2026-27 application-window announcement.
-- Details not verified: Applicant-specific caste/category, domicile, institution and renewal conditions.
-- Verification status: `verified`
-- Outstanding research: Confirm current Delhi-specific instructions before application.
+- Details verified: Delhi-specific listing and 2026-27 application-window announcement from accessible NSP and Delhi department sources.
+- Details not verified: Income ceiling, allowance range and current Delhi-specific instructions because the Ministry annual report returned a server error.
+- Verification status: `needs_review`
+- Outstanding research: Re-check the Ministry annual report and confirm current Delhi-specific instructions before application.
 
 ## 6. PM YASASVI Top Class College Education for OBC, EBC and DNT Students
 
 - Department: Ministry of Social Justice and Empowerment
-- Sources: [guidelines](https://www.socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf), [annual report](https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf), [2026-27 notice](https://socialjustice.gov.in/whats-new/1493), [NSP listing](https://scholarships.gov.in/All-Scholarships)
+- Sources: [guidelines](https://socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf), [annual report](https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf), [2026-27 notice](https://socialjustice.gov.in/whats-new/1493), [NSP listing](https://scholarships.gov.in/All-Scholarships)
 - Date checked: 2026-12-12
-- Details verified: Scheme purpose, benefit structure, 2026-27 institution/slot update, and application-window announcement.
-- Details not verified: Applicant-specific admission, course, income and institution conditions.
-- Verification status: `verified`
-- Outstanding research: Keep admission, course and institution checks as manual review.
+- Details verified: Scheme listing and 2026-27 application-window announcement from the accessible NSP source.
+- Details not verified: Income ceiling, benefit rules, current institution/slot list and applicant-specific admission/course conditions because Ministry sources returned server errors.
+- Verification status: `needs_review`
+- Outstanding research: Re-check Ministry guidelines, annual report and institution notice before confirming eligibility details.
 
 ## 7. PM Street Vendor's AtmaNirbhar Nidhi
 
@@ -96,6 +96,8 @@ All eight records are marked `verified` because they have relevant official gove
 
 - Every source URL is an official government or government-agency URL.
 - Source records include an ID, title, publisher, exact URL, checked date, and supported claims.
+- Source publishers identify the actual publisher of each source, not merely the scheme department.
+- Supported claims describe the specific information each source supports.
 - Every condition carries source references.
 - `verified` means the relevant official source was inspected; it does not imply every field is confirmed.
 - Missing or uncertain information remains explicit through `manualChecks`, `unknownFields`, or null application URLs.

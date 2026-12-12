@@ -21,6 +21,10 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isString);
 }
 
+function isSpecificClaim(value: unknown): value is string {
+  return isString(value) && !/^Official source for\b/i.test(value);
+}
+
 function isOptionalNumber(value: unknown): boolean {
   return value === undefined || (typeof value === 'number' && Number.isFinite(value));
 }
@@ -166,8 +170,10 @@ export function validateScheme(value: unknown): string[] {
       if (!isValidDate(source.checkedAt)) {
         errors.push(`${schemeId}: "sources[${index}].checkedAt" must be a valid YYYY-MM-DD date.`);
       }
-      if (!isStringArray(source.supportedClaims) || source.supportedClaims.length === 0) {
-        errors.push(`${schemeId}: "sources[${index}].supportedClaims" must contain at least one claim.`);
+      if (!Array.isArray(source.supportedClaims)
+        || source.supportedClaims.length === 0
+        || !source.supportedClaims.every(isSpecificClaim)) {
+        errors.push(`${schemeId}: "sources[${index}].supportedClaims" must contain specific supported claims.`);
       }
     });
   }

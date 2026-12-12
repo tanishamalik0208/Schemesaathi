@@ -13,11 +13,12 @@
     }
   },
   "scripts": {
-    "build": "../../node_modules/.bin/tsc -p tsconfig.json",
-    "test": "../../node_modules/.bin/vitest run",
-    "typecheck": "../../node_modules/.bin/tsc -p tsconfig.json --noEmit"
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "typescript": "~5.7.2"
+    "typescript": "~5.7.2",
+    "vitest": "^3.0.8"
   }
 }

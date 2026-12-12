@@ -100,18 +100,27 @@ The package validates:
 - Unique source IDs
 - Valid verification status
 - Valid source URLs and dates
+- Specific supported claims
 - Valid eligibility condition structures
 - Resolvable condition source references
 - Valid scheme status
 - Valid application-window and availability statuses
 - Official source presence for verified records
+- Dataset-wide unique source IDs
 - Broken internal references
 - Duplicate records
+
+## Source Verification Follow-up
+
+- PM-USP source URLs were replaced with live official National Scholarship Portal FAQ and guideline PDFs.
+- PM YASASVI Post-Matric and Top Class are marked `needs_review` because the relevant Ministry URLs returned server errors during the current check.
+- Source publishers and supported claims now identify the actual publisher and specific evidence for each source.
+- Official application URL references point to sources that support the application/listing route.
 
 ## Executed Results
 
 - Build: passed (`tsc -p tsconfig.json`)
 - Typecheck: passed (`tsc -p tsconfig.json --noEmit`)
-- Tests: passed (9 tests in 1 test file)
+- Tests: passed (13 tests in 1 test file)
 
 No root scripts or root workspace configuration were changed.
