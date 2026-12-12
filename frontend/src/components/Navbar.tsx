@@ -12,8 +12,15 @@ export function Navbar() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
     };
+    const closeOnWideScreen = () => {
+      if (window.innerWidth > 650) setOpen(false);
+    };
     document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
+    window.addEventListener('resize', closeOnWideScreen);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('resize', closeOnWideScreen);
+    };
   }, []);
 
   return (
@@ -30,8 +37,9 @@ export function Navbar() {
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
         <nav id="primary-navigation" className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          <NavLink to="/discover" onClick={() => setOpen(false)}>Discover</NavLink>
-          <NavLink to="/saved" onClick={() => setOpen(false)}>Aapka Jhola</NavLink>
+          <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
+          <NavLink to="/discover" onClick={() => setOpen(false)}>Discover Schemes</NavLink>
+          <NavLink to="/saved" onClick={() => setOpen(false)}>Saved Schemes</NavLink>
           <label className="language-select">
             <Languages size={15} aria-hidden="true" />
             <select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label="Language">

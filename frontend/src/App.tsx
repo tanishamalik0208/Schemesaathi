@@ -17,42 +17,57 @@ import type { EligibilityResult, Profile, Scheme } from './types';
 function Home() {
   const [featured, setFeatured] = useState<Scheme[]>([]);
   const featuredRef = useReveal<HTMLElement>();
-  const privacyRef = useReveal<HTMLElement>();
+  const howRef = useReveal<HTMLElement>();
+  const trustRef = useReveal<HTMLElement>();
   useEffect(() => { api.schemes().then((items) => setFeatured(items.slice(0, 3))).catch(() => setFeatured([])); }, []);
   return (
     <main>
       <section className="hero">
         <div className="hero-copy">
           <div className="eyebrow"><Sparkles size={16} /> Personalised scheme discovery</div>
-          <h1>Don't search for schemes.<br /><em>Let them find you.</em></h1>
-          <p>Government schemes made simpler. Tell us about yourself and discover potentially relevant support.</p>
-          <Link className="primary-button" to="/discover">Find My Schemes <ChevronRight size={18} /></Link>
+          <h1>Government schemes <em>made simpler.</em></h1>
+          <p>Tell us about yourself. We'll help you discover government schemes that may match your situation.</p>
+          <div className="hero-actions">
+            <Link className="primary-button" to="/discover">Find My Schemes <ChevronRight size={18} /></Link>
+            <a className="secondary-button" href="#how-it-works">See how it works</a>
+          </div>
         </div>
         <div className="hero-art">
-          <div className="chat-preview"><span className="bot-avatar">स</span><div><small>SchemeSaathi</small><strong>What helps are you looking for?</strong></div></div>
+          <div className="chat-preview"><span className="bot-avatar">स</span><div><small>Mohar, your Saathi</small><strong>Let's find the right support.</strong></div></div>
           <Mohar />
-          <div className="sticker sticker-one">आसान <small>& simple</small></div>
-          <div className="sticker sticker-two">RULES <small>+ clarity</small></div>
+          <div className="mohar-stamp" aria-hidden="true"><span>SCHEME</span><strong>SAATHI</strong></div>
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="How SchemeSaathi works">
-        <div><span>1</span><strong>Tell us</strong><small>Your situation</small></div>
-        <div><span>2</span><strong>Understand</strong><small>Your profile</small></div>
-        <div><span>3</span><strong>Explore</strong><small>Possible matches</small></div>
+      <section className="how-section reveal" id="how-it-works" ref={howRef} aria-labelledby="how-heading">
+        <div className="section-heading">
+          <div><span className="eyebrow">How it works</span><h2 id="how-heading">Three steps to clearer possibilities</h2></div>
+        </div>
+        <div className="how-grid">
+          <article><span className="step-number">01</span><div className="step-icon"><Sparkles size={20} /></div><h3>Tell us about yourself</h3><p>Share basic profile details such as age, state, occupation and income range.</p></article>
+          <article><span className="step-number">02</span><div className="step-icon"><Search size={20} /></div><h3>Discover possible schemes</h3><p>SchemeSaathi compares your information with the scheme criteria available in the platform.</p></article>
+          <article><span className="step-number">03</span><div className="step-icon"><ShieldCheck size={20} /></div><h3>Understand next steps</h3><p>Review eligibility signals, required documents and official application information.</p></article>
+        </div>
       </section>
 
       <section className="content-section reveal" ref={featuredRef}>
-        <div className="section-heading"><div><span className="eyebrow">Explore</span><h2>Featured schemes</h2></div><Link to="/discover">View all <ChevronRight size={16} /></Link></div>
+        <div className="section-heading"><div><span className="eyebrow">Explore</span><h2>Discover schemes</h2></div><Link to="/discover">View all <ChevronRight size={16} /></Link></div>
         <div className="scheme-grid">{featured.map((scheme) => <SchemeCard key={scheme.id} scheme={scheme} />)}</div>
       </section>
 
-      <section className="privacy-band reveal" ref={privacyRef}>
-        <div className="privacy-icon"><ShieldCheck /></div>
-        <div><h2>Your situation stays in your control</h2><p>Profile saving is optional and uses this browser only. Nothing is sent to an AI provider in mock mode. No Aadhaar, PAN, bank passwords or document uploads are requested.</p></div>
-        <button className="text-button" onClick={() => document.getElementById('privacy')?.scrollIntoView()}>Privacy details</button>
+      <section className="trust-section reveal" ref={trustRef} aria-labelledby="trust-heading">
+        <div className="trust-copy">
+          <span className="eyebrow">Trust and transparency</span>
+          <h2 id="trust-heading">Useful guidance, with clear limits.</h2>
+          <p>SchemeSaathi is an independent information tool. It helps you explore information and does not replace the relevant government authority.</p>
+        </div>
+        <div className="trust-grid">
+          <article><ShieldCheck size={20} /><div><h3>Official information sources</h3><p>Scheme details point to recorded department or government sources.</p></div></article>
+          <article><Search size={20} /><div><h3>Transparent assessment</h3><p>We show possible matches and missing or uncertain information.</p></div></article>
+          <article><CircleAlert size={20} /><div><h3>Privacy-conscious handling</h3><p>Profile and saved-list data are designed to remain under your browser control.</p></div></article>
+          <article><Check size={20} /><div><h3>No approval guarantee</h3><p>Final eligibility and approval decisions belong to the relevant government authority.</p></div></article>
+        </div>
       </section>
-      <div id="privacy" className="sr-only">Profile data may be stored in browser localStorage until you clear it.</div>
     </main>
   );
 }
@@ -286,9 +301,15 @@ function ComparePage() {
 function Footer() {
   return (
     <footer>
-      <div><Brand /><p>AI understands. Rules decide.</p></div>
-      <div><strong>Important</strong><p>SchemeSaathi is an independent information platform, not a government department or approval authority.</p></div>
-      <div><strong>Privacy</strong><p>No profile is sent to an external AI provider in the default demo mode. Browser data can be cleared at any time.</p></div>
+      <div className="footer-brand"><Brand /><p>SchemeSaathi helps you understand government schemes with clarity and care.</p></div>
+      <nav aria-label="Footer navigation">
+        <strong>Navigate</strong>
+        <Link to="/">Home</Link>
+        <Link to="/discover">Discover Schemes</Link>
+        <Link to="/saved">Saved Schemes</Link>
+      </nav>
+      <div><strong>Privacy</strong><p>Saved profiles and scheme lists are stored in this browser. Clear them through the app at any time.</p></div>
+      <div><strong>Important disclaimer</strong><p>SchemeSaathi is independent and is not a government department or approval authority. A result is indicative, not a guarantee. Final eligibility and approval belong to the relevant authority.</p></div>
     </footer>
   );
 }
