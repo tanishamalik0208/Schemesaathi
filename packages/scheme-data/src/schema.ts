@@ -1,323 +1,153 @@
-import type {
-  ApplicationAvailability,
-  ApplicationWindowStatus,
-  EligibilityOperator,
-  EligibilityValue,
-  Scheme,
-  SchemeStatus,
-  VerificationStatus,
-} from './types.js';
+import type { Condition, Scheme } from "./types.js";
 
-export interface ValidationError {
-  schemeId: string | null;
-  field: string;
-  message: string;
+type UnknownRecord = Record<string, unknown>;
+
+function isRecord(value: unknown): value is UnknownRecord {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export class DatasetValidationError extends Error {
-  readonly errors: ValidationError[];
-
-  constructor(errors: ValidationError[]) {
-    super(`Scheme dataset validation failed with ${errors.length} error(s):\n${errors
-      .map((error) => `${error.schemeId ?? '<dataset>'}.${error.field}: ${error.message}`)
-      .join('\n')}`);
-    this.name = 'DatasetValidationError';
-    this.errors = errors;
-  }
+function isString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
-const verificationStatuses: VerificationStatus[] = ['verified', 'needs_review', 'demo'];
-const schemeStatuses: SchemeStatus[] = ['active', 'inactive', 'discontinued', 'unknown'];
-const applicationWindows: ApplicationWindowStatus[] = ['open', 'closed', 'not_applicable', 'unknown'];
-const applicationAvailability: ApplicationAvailability[] = ['available', 'unavailable', 'unknown'];
-const eligibilityOperators: EligibilityOperator[] = [
-  'equals',
-  'not_equals',
-  'greater_than',
-  'greater_than_or_equal',
-  'less_than',
-  'less_than_or_equal',
-  'in',
-  'not_in',
-  'between',
-  'exists',
-];
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isString);
 }
 
-function isNonEmptyString(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0;
+function isOptionalNumber(value: unknown): boolean {
+  return value === undefined || (typeof value === "number" && Number.isFinite(value));
 }
 
-function isValidDate(value: unknown): value is string {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
-
-function isValidHttpsUrl(value: unknown): value is string {
-  if (typeof value !== 'string') return false;
+function isHttpsUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
   try {
-    const url = new URL(value);
-    return url.protocol === 'https:' && Boolean(url.hostname);
+    return new URL(value).protocol === "https:";
   } catch {
     return false;
   }
 }
 
-function isValidEligibilityValue(value: unknown): value is EligibilityValue {
-  if (value === null || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-    return true;
-  }
-  return Array.isArray(value) && value.every((item) => typeof item === 'string' || typeof item === 'number');
-}
+export function isCondition(value: unknown): value is Condition {
+  if (!isRecord(value) || !isString(value.label) || !isString(value.type)) return false;
 
-function validateEligibilityValue(
-  operator: EligibilityOperator,
-  value: unknown,
-): boolean {
-  if (!isValidEligibilityValue(value)) return false;
-  if (operator === 'exists') return typeof value === 'boolean';
-  if (operator === 'between') {
-    return Array.isArray(value) && value.length === 2 && value.every((item) => typeof item === 'number');
-  }
-  if (operator === 'in' || operator === 'not_in') {
-    return Array.isArray(value) && value.length > 0;
-  }
-  if (operator === 'greater_than' || operator === 'greater_than_or_equal'
-    || operator === 'less_than' || operator === 'less_than_or_equal') {
-    return typeof value === 'number';
-  }
-  return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean';
-}
-
-function validateSourceReferences(
-  errors: ValidationError[],
-  schemeId: string,
-  field: string,
-  sourceIds: unknown,
-  validSourceIds: Set<string>,
-) {
-  if (!Array.isArray(sourceIds) || sourceIds.length === 0) {
-    errors.push({ schemeId, field, message: 'At least one source reference is required.' });
-    return;
-  }
-  for (const sourceId of sourceIds) {
-    if (!isNonEmptyString(sourceId) || !validSourceIds.has(sourceId)) {
-      errors.push({ schemeId, field, message: `Unknown source reference: ${String(sourceId)}.` });
-    }
+  switch (value.type) {
+    case "age":
+    case "income":
+      return isOptionalNumber(value.min)
+        && isOptionalNumber(value.max)
+        && (value.inclusive === undefined || typeof value.inclusive === "boolean");
+    case "state":
+      return isStringArray(value.states);
+    case "occupation":
+    case "education":
+      return isStringArray(value.values);
+    case "boolean":
+      return (value.field === "isBpl" || value.field === "hasLpgConnection")
+        && typeof value.value === "boolean";
+    case "AND":
+    case "OR":
+      return Array.isArray(value.conditions) && value.conditions.every(isCondition);
+    default:
+      return false;
   }
 }
 
-export function validateSchemes(input: unknown): ValidationError[] {
-  const errors: ValidationError[] = [];
-  if (!Array.isArray(input)) {
-    errors.push({ schemeId: null, field: 'dataset', message: 'Dataset must be an array.' });
-    return errors;
+export function validateScheme(value: unknown): string[] {
+  const errors: string[] = [];
+  if (!isRecord(value)) return ["Scheme record must be an object."];
+
+  for (const key of [
+    "id", "name", "department", "category", "description", "statusNote"
+  ]) {
+    if (!isString(value[key])) errors.push(`"${key}" must be a non-empty string.`);
   }
 
-  const seenIds = new Set<string>();
-  input.forEach((candidate, index) => {
-    const schemeId = isRecord(candidate) && isNonEmptyString(candidate.id)
-      ? candidate.id
-      : `index-${index}`;
-    if (!isRecord(candidate)) {
-      errors.push({ schemeId, field: 'scheme', message: 'Scheme record must be an object.' });
-      return;
-    }
-    if (seenIds.has(schemeId)) {
-      errors.push({ schemeId, field: 'id', message: 'Scheme ID is duplicated.' });
-    }
-    seenIds.add(schemeId);
+  if (value.geographicalCoverage !== "Delhi" && value.geographicalCoverage !== "All India") {
+    errors.push('"geographicalCoverage" must be "Delhi" or "All India".');
+  }
+  if (!Array.isArray(value.benefits) || !isStringArray(value.benefits)) {
+    errors.push('"benefits" must be a non-empty string array.');
+  }
+  if (!isCondition(value.eligibility)) {
+    errors.push('"eligibility" must use the supported structured Condition format.');
+  }
+  if (!isStringArray(value.eligibilitySummary)) {
+    errors.push('"eligibilitySummary" must be a non-empty string array.');
+  }
+  if (!isStringArray(value.manualChecks)) {
+    errors.push('"manualChecks" must be a string array.');
+  }
+  if (value.evaluationMode !== "manual_review_required" && value.evaluationMode !== "automated_supported") {
+    errors.push('"evaluationMode" is invalid.');
+  }
+  if (value.evaluationMode === "manual_review_required" && Array.isArray(value.manualChecks) && value.manualChecks.length === 0) {
+    errors.push('A manual-review scheme must document at least one manual check.');
+  }
+  if (!isStringArray(value.requiredDocuments)) {
+    errors.push('"requiredDocuments" must be a non-empty string array.');
+  }
+  if (!isStringArray(value.applicationSteps)) {
+    errors.push('"applicationSteps" must be a non-empty string array.');
+  }
+  if (value.officialApplicationUrl !== null && !isHttpsUrl(value.officialApplicationUrl)) {
+    errors.push('"officialApplicationUrl" must be an HTTPS URL or null.');
+  }
 
-    for (const field of ['id', 'name', 'department', 'category', 'description']) {
-      if (!isNonEmptyString(candidate[field])) {
-        errors.push({ schemeId, field, message: 'A non-empty string is required.' });
+  if (!Array.isArray(value.sources) || value.sources.length === 0) {
+    errors.push('"sources" must contain at least one official source.');
+  } else {
+    value.sources.forEach((source, index) => {
+      if (!isRecord(source)
+        || !isString(source.title)
+        || !isHttpsUrl(source.url)
+        || !isString(source.checkedAt)) {
+        errors.push(`"sources[${index}]" must include a title, HTTPS URL and checkedAt date.`);
       }
-    }
+    });
+  }
 
-    const sources = candidate.sources;
-    const sourceIds = new Set<string>();
-    if (!Array.isArray(sources)) {
-      errors.push({ schemeId, field: 'sources', message: 'Sources must be an array.' });
-    } else {
-      sources.forEach((source, sourceIndex) => {
-        const sourceField = `sources[${sourceIndex}]`;
-        if (!isRecord(source)) {
-          errors.push({ schemeId, field: sourceField, message: 'Source must be an object.' });
-          return;
-        }
-        for (const field of ['id', 'title', 'publisher']) {
-          if (!isNonEmptyString(source[field])) {
-            errors.push({ schemeId, field: `${sourceField}.${field}`, message: 'A non-empty string is required.' });
-          }
-        }
-        if (isNonEmptyString(source.id)) {
-          if (sourceIds.has(source.id)) {
-            errors.push({ schemeId, field: `${sourceField}.id`, message: 'Source ID is duplicated.' });
-          }
-          sourceIds.add(source.id);
-        }
-        if (!isValidHttpsUrl(source.url)) {
-          errors.push({ schemeId, field: `${sourceField}.url`, message: 'A valid HTTPS URL is required.' });
-        }
-        if (!isValidDate(source.checkedAt)) {
-          errors.push({ schemeId, field: `${sourceField}.checkedAt`, message: 'A valid YYYY-MM-DD date is required.' });
-        }
-        if (!Array.isArray(source.supportedClaims)
-          || source.supportedClaims.length === 0
-          || !source.supportedClaims.every(isNonEmptyString)) {
-          errors.push({ schemeId, field: `${sourceField}.supportedClaims`, message: 'At least one non-empty claim is required.' });
-        }
-      });
+  if (!isRecord(value.verification)) {
+    errors.push('"verification" must be an object.');
+  } else {
+    if (!["verified", "needs_review", "demo"].includes(String(value.verification.status))) {
+      errors.push('"verification.status" is invalid.');
     }
+    if (!isString(value.verification.lastCheckedAt)) {
+      errors.push('"verification.lastCheckedAt" must be a date string.');
+    }
+    if (value.verification.status === "verified" && (!Array.isArray(value.sources) || value.sources.length === 0)) {
+      errors.push('A verified scheme must include official sources.');
+    }
+  }
 
-    const verification = candidate.verification;
-    if (!isRecord(verification)) {
-      errors.push({ schemeId, field: 'verification', message: 'Verification metadata is required.' });
-    } else {
-      if (!verificationStatuses.includes(verification.status as VerificationStatus)) {
-        errors.push({ schemeId, field: 'verification.status', message: 'Invalid verification status.' });
-      }
-      if (!isValidDate(verification.lastCheckedAt)) {
-        errors.push({ schemeId, field: 'verification.lastCheckedAt', message: 'A valid YYYY-MM-DD date is required.' });
-      }
-      if (verification.status === 'verified' && sourceIds.size === 0) {
-        errors.push({ schemeId, field: 'sources', message: 'A verified scheme requires an official source.' });
-      }
-    }
+  if (!["active", "limited_or_review", "closed", "unknown"].includes(String(value.schemeStatus))) {
+    errors.push('"schemeStatus" is invalid.');
+  }
+  return errors;
+}
 
-    if (!schemeStatuses.includes(candidate.schemeStatus as SchemeStatus)) {
-      errors.push({ schemeId, field: 'schemeStatus', message: 'Invalid scheme status.' });
-    }
-    if (!applicationWindows.includes(candidate.applicationWindow as ApplicationWindowStatus)) {
-      errors.push({ schemeId, field: 'applicationWindow', message: 'Invalid application-window status.' });
-    }
-    if (!applicationAvailability.includes(candidate.applicationAvailability as ApplicationAvailability)) {
-      errors.push({ schemeId, field: 'applicationAvailability', message: 'Invalid application availability.' });
-    }
+export function validateSchemes(value: unknown): string[] {
+  if (!Array.isArray(value)) return ["Scheme dataset must be an array."];
 
-    if (candidate.officialApplicationUrl !== null && !isValidHttpsUrl(candidate.officialApplicationUrl)) {
-      errors.push({ schemeId, field: 'officialApplicationUrl', message: 'A valid HTTPS URL or null is required.' });
-    }
-    if (candidate.officialApplicationUrl !== null) {
-      validateSourceReferences(
-        errors,
-        schemeId,
-        'officialApplicationUrlSourceId',
-        [candidate.officialApplicationUrlSourceId],
-        sourceIds,
-      );
-    } else if (candidate.officialApplicationUrlSourceId !== null) {
-      errors.push({ schemeId, field: 'officialApplicationUrlSourceId', message: 'Must be null when the application URL is null.' });
-    }
+  const errors: string[] = [];
+  const ids = new Set<string>();
 
-    const arrays = ['benefits', 'eligibility', 'requiredDocuments', 'applicationSteps', 'unknownFields'];
-    for (const field of arrays) {
-      if (!Array.isArray(candidate[field])) {
-        errors.push({ schemeId, field, message: 'An array is required.' });
-      }
+  value.forEach((scheme, index) => {
+    for (const error of validateScheme(scheme)) {
+      errors.push(`schemes[${index}]: ${error}`);
     }
-
-    if (Array.isArray(candidate.benefits)) {
-      candidate.benefits.forEach((benefit, benefitIndex) => {
-        const field = `benefits[${benefitIndex}]`;
-        if (!isRecord(benefit)) {
-          errors.push({ schemeId, field, message: 'Benefit must be an object.' });
-          return;
-        }
-        for (const item of ['id', 'title', 'description']) {
-          if (!isNonEmptyString(benefit[item])) {
-            errors.push({ schemeId, field: `${field}.${item}`, message: 'A non-empty string is required.' });
-          }
-        }
-        if (benefit.amount !== null && typeof benefit.amount !== 'number') {
-          errors.push({ schemeId, field: `${field}.amount`, message: 'A number or null is required.' });
-        }
-        if (benefit.currency !== null && !isNonEmptyString(benefit.currency)) {
-          errors.push({ schemeId, field: `${field}.currency`, message: 'A non-empty string or null is required.' });
-        }
-        validateSourceReferences(errors, schemeId, `${field}.sourceIds`, benefit.sourceIds, sourceIds);
-      });
-    }
-
-    if (Array.isArray(candidate.eligibility)) {
-      candidate.eligibility.forEach((rule, ruleIndex) => {
-        const field = `eligibility[${ruleIndex}]`;
-        if (!isRecord(rule)) {
-          errors.push({ schemeId, field, message: 'Eligibility rule must be an object.' });
-          return;
-        }
-        for (const item of ['id', 'field', 'explanation']) {
-          if (!isNonEmptyString(rule[item])) {
-            errors.push({ schemeId, field: `${field}.${item}`, message: 'A non-empty string is required.' });
-          }
-        }
-        if (!eligibilityOperators.includes(rule.operator as EligibilityOperator)) {
-          errors.push({ schemeId, field: `${field}.operator`, message: 'Invalid eligibility operator.' });
-        } else if (!validateEligibilityValue(rule.operator as EligibilityOperator, rule.value)) {
-          errors.push({ schemeId, field: `${field}.value`, message: 'Value does not match the eligibility operator.' });
-        }
-        if (typeof rule.mandatory !== 'boolean') {
-          errors.push({ schemeId, field: `${field}.mandatory`, message: 'A boolean is required.' });
-        }
-        validateSourceReferences(errors, schemeId, `${field}.sourceIds`, rule.sourceIds, sourceIds);
-      });
-    }
-
-    if (Array.isArray(candidate.requiredDocuments)) {
-      candidate.requiredDocuments.forEach((document, documentIndex) => {
-        const field = `requiredDocuments[${documentIndex}]`;
-        if (!isRecord(document)) {
-          errors.push({ schemeId, field, message: 'Document requirement must be an object.' });
-          return;
-        }
-        for (const item of ['id', 'name']) {
-          if (!isNonEmptyString(document[item])) {
-            errors.push({ schemeId, field: `${field}.${item}`, message: 'A non-empty string is required.' });
-          }
-        }
-        if (document.required !== null && typeof document.required !== 'boolean') {
-          errors.push({ schemeId, field: `${field}.required`, message: 'A boolean or null is required.' });
-        }
-        if (document.notes !== null && !isNonEmptyString(document.notes)) {
-          errors.push({ schemeId, field: `${field}.notes`, message: 'A non-empty string or null is required.' });
-        }
-        validateSourceReferences(errors, schemeId, `${field}.sourceIds`, document.sourceIds, sourceIds);
-      });
-    }
-
-    if (Array.isArray(candidate.applicationSteps)) {
-      candidate.applicationSteps.forEach((step, stepIndex) => {
-        const field = `applicationSteps[${stepIndex}]`;
-        if (!isRecord(step)) {
-          errors.push({ schemeId, field, message: 'Application step must be an object.' });
-          return;
-        }
-        for (const item of ['id', 'step']) {
-          if (!isNonEmptyString(step[item])) {
-            errors.push({ schemeId, field: `${field}.${item}`, message: 'A non-empty string is required.' });
-          }
-        }
-        if (step.details !== null && !isNonEmptyString(step.details)) {
-          errors.push({ schemeId, field: `${field}.details`, message: 'A non-empty string or null is required.' });
-        }
-        validateSourceReferences(errors, schemeId, `${field}.sourceIds`, step.sourceIds, sourceIds);
-      });
-    }
-
-    if (Array.isArray(candidate.unknownFields)
-      && !candidate.unknownFields.every(isNonEmptyString)) {
-      errors.push({ schemeId, field: 'unknownFields', message: 'Every unknown field must be a non-empty string.' });
+    if (isRecord(scheme) && isString(scheme.id)) {
+      if (ids.has(scheme.id)) errors.push(`Duplicate scheme id: ${scheme.id}`);
+      ids.add(scheme.id);
     }
   });
 
   return errors;
 }
 
-export function assertValidDataset(input: unknown): asserts input is Scheme[] {
-  const errors = validateSchemes(input);
-  if (errors.length > 0) throw new DatasetValidationError(errors);
+export function assertValidSchemes(value: unknown): asserts value is Scheme[] {
+  const errors = validateSchemes(value);
+  if (errors.length > 0) {
+    throw new Error(`Invalid scheme dataset:\n- ${errors.join("\n- ")}`);
+  }
 }
