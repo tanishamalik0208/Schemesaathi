@@ -1,0 +1,480 @@
+[
+  {
+    "id": "delhi-lakhpati-bitiya",
+    "name": "Delhi Lakhpati Bitiya Scheme",
+    "department": "Department of Women and Child Development, Government of NCT of Delhi",
+    "category": "Girl child education and welfare",
+    "geographicalCoverage": "Delhi",
+    "description": "A Delhi government scheme that provides staged financial assistance linked to a girl child's birth and educational milestones, subject to the scheme rules.",
+    "benefits": [
+      "₹11,000 at birth under the stated institutional-delivery milestone",
+      "₹5,000 at specified school milestones (Classes I, VI, IX, XI and XII)",
+      "₹10,000–₹25,000 for eligible diploma or graduation milestones, depending on course duration"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "conditions": [
+        {
+          "type": "state",
+          "states": [
+            "Delhi",
+            "NCT of Delhi"
+          ],
+          "label": "Delhi geographical requirement"
+        },
+        {
+          "type": "income",
+          "max": 120000,
+          "inclusive": true,
+          "label": "Annual family income is not more than ₹1,20,000"
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Girl child born in Delhi with a valid Delhi birth certificate",
+      "Family resident in Delhi for at least three years",
+      "Annual family income not more than ₹1,20,000",
+      "School-stage eligibility and other conditions apply"
+    ],
+    "manualChecks": [
+      "Confirm applicant is a girl child and was born in Delhi with a valid Delhi-issued birth certificate.",
+      "Confirm the family has resided in Delhi for at least three years.",
+      "Confirm school or higher-education institution recognition and the relevant milestone.",
+      "Confirm immunisation requirements under Government norms.",
+      "Confirm the beneficiary remains unmarried until age 18.",
+      "Confirm the two-girl-children-per-family limit, or assess the special Child Care Institution provisions."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Delhi-issued birth certificate",
+      "Proof of Delhi residence for three years",
+      "Family income declaration",
+      "Aadhaar details of the girl child and parent or guardian, as required by the official application",
+      "School or college admission certificate",
+      "Immunisation certificate",
+      "Joint photograph of parents and child",
+      "Additional certificate for private-school students, where required"
+    ],
+    "applicationSteps": [
+      "Read the current Delhi Lakhpati Bitiya Scheme rules and FAQ.",
+      "Submit the application through the dedicated official scheme portal.",
+      "Provide the required residence, birth, income, education and immunisation documents.",
+      "Submit within one year of birth or within 90 days of the relevant admission milestone, subject to the stated relaxation rules.",
+      "Track the application and milestone requirements through the official portal or implementing department."
+    ],
+    "officialApplicationUrl": "https://delhilakhpatibiyawcd.sbilife.co.in/#/Home",
+    "sources": [
+      {
+        "title": "Frequently Asked Questions under Delhi Lakhpati Bitiya Scheme",
+        "url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/dlbs-faqs_0001.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "Delhi Lakhpati Bitiya Scheme — Department of Women and Child Development, Delhi",
+        "url": "https://wcd.delhi.gov.in/wcd/delhi-ladli-schemes-2008",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "Delhi Gazette — Delhi Lakhpati Bitiya Scheme Rules",
+        "url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/271457.pdf",
+        "checkedAt": "2026-12-12"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The Delhi WCD site listed a 31 December 2026 application-date extension notice when checked. Confirm the live portal before applying."
+  },
+  {
+    "id": "pm-usp-csss",
+    "name": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students",
+    "department": "Department of Higher Education, Ministry of Education, Government of India",
+    "category": "Higher education scholarship",
+    "geographicalCoverage": "All India",
+    "description": "A merit-cum-means scholarship for eligible students pursuing regular college or university degree courses after Class XII.",
+    "benefits": [
+      "₹12,000 per year at graduation level for the first three years",
+      "₹20,000 per year at post-graduation level",
+      "For eligible B.Tech/BE students, the published FAQ states ₹12,000 per year for the first three years and ₹20,000 in the fourth year"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "conditions": [
+        {
+          "type": "income",
+          "max": 450000,
+          "inclusive": true,
+          "label": "Gross parental/family income is up to ₹4,50,000 per year"
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Fresh applicants must be above the 80th percentile in the relevant Class XII board stream.",
+      "Applicant must be pursuing a regular degree course, not distance/correspondence or a diploma.",
+      "Gross parental/family income must be up to ₹4,50,000 per year.",
+      "Applicant must not receive another scholarship or fee reimbursement."
+    ],
+    "manualChecks": [
+      "Verify the applicant is above the 80th percentile in the relevant stream of the Class XII board.",
+      "Verify the course is a regular eligible degree course and the institution is recognised by the applicable regulator.",
+      "Verify the applicant is not receiving another scholarship or fee reimbursement.",
+      "For fresh applicants, verify the applicable Class XII passing year and admission conditions.",
+      "For renewals, verify at least 50% marks and 75% attendance."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Class XII marksheet and board/percentile information",
+      "Admission and institution details",
+      "Family income certificate for fresh applicants",
+      "Renewal marksheets and attendance information, where applicable",
+      "Bank account and identity details required by the National Scholarship Portal"
+    ],
+    "applicationSteps": [
+      "Complete the required One Time Registration on the National Scholarship Portal.",
+      "Select PM-USP CSSS for the relevant academic year.",
+      "Submit the fresh or renewal application with the requested academic, income and identity details.",
+      "Complete institute and authority verification through the portal.",
+      "Track the application and payment status through the official portals."
+    ],
+    "officialApplicationUrl": "https://scholarships.gov.in/",
+    "sources": [
+      {
+        "title": "PM-USP CSSS FAQs 2025-26 — Ministry of Education",
+        "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "PM-USP CSSS Guidelines — applicable from academic year 2022-23 onwards",
+        "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines_updated.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "National Scholarship Portal — All Scholarships / Academic Year 2026-27",
+        "url": "https://scholarships.gov.in/All-Scholarships",
+        "checkedAt": "2026-12-12"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The National Scholarship Portal listing showed the 2026-27 student application window open through 31 December 2026 when checked."
+  },
+  {
+    "id": "pm-ujjwala-yojana",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "department": "Ministry of Petroleum and Natural Gas, Government of India",
+    "category": "Household welfare",
+    "geographicalCoverage": "All India",
+    "description": "A scheme providing deposit-free LPG connections to eligible adult women from poor households, subject to household and application conditions.",
+    "benefits": [
+      "Deposit-free LPG connection for an eligible beneficiary",
+      "The official portal describes assistance for the connection and a free first refill and stove under the stated scheme terms"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "conditions": [
+        {
+          "type": "age",
+          "min": 18,
+          "label": "Applicant is at least 18 years old"
+        },
+        {
+          "type": "boolean",
+          "field": "hasLpgConnection",
+          "value": false,
+          "label": "No existing LPG connection in the household"
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Applicant must be a woman aged 18 or above.",
+      "The household must not already have an LPG connection from an Oil Marketing Company.",
+      "The adult woman must belong to a poor household and submit the prescribed deprivation declaration."
+    ],
+    "manualChecks": [
+      "Verify the applicant is an adult woman.",
+      "Verify the household's poor-household/deprivation declaration and any applicable listed category.",
+      "Verify no other LPG connection is registered to a family member in the household composition document.",
+      "Verify KYC and family-composition documents with the authorised distributor."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Completed KYC application form",
+      "Applicant identity proof as specified by the portal",
+      "Address proof if the current address differs from the identity document address",
+      "Ration card or other State Government family-composition document",
+      "Identity details of adult family members listed in the family document, as required",
+      "Bank account details",
+      "Prescribed deprivation declaration"
+    ],
+    "applicationSteps": [
+      "Review the eligibility and document list on the official PMUY portal.",
+      "Submit the new-connection request online or to an LPG distributor of the applicant's choice.",
+      "Provide the KYC, family-composition and deprivation documents.",
+      "Complete the distributor's verification process."
+    ],
+    "officialApplicationUrl": "https://pmuy.gov.in/Ujjwala2.html",
+    "sources": [
+      {
+        "title": "PMUY — New Ujjwala 2.0 Connection",
+        "url": "https://pmuy.gov.in/Ujjwala2.html",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "PMUY — About and Eligibility Criteria",
+        "url": "https://pmuy.gov.in/about.html",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "PMUY — Frequently Asked Questions",
+        "url": "https://pmuy.gov.in/faq.html",
+        "checkedAt": "2026-12-12"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The official PMUY pages displayed current eligibility and application information when checked; confirm connection availability with the authorised distributor."
+  },
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "department": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
+    "category": "Farmer welfare",
+    "geographicalCoverage": "All India",
+    "description": "A central-sector income-support scheme for eligible landholding farmer families whose cultivable land is recorded by the relevant State or Union Territory, subject to exclusions.",
+    "benefits": [
+      "₹6,000 per year per eligible farmer family, paid in three equal instalments through Direct Benefit Transfer"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "conditions": [
+        {
+          "type": "occupation",
+          "values": [
+            "farmer",
+            "kisaan",
+            "agriculture"
+          ],
+          "label": "Applicant identifies as a farmer"
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "A farmer family comprising husband, wife and minor children must own cultivable land recorded by the relevant State/UT.",
+      "Eligibility is subject to the official exclusion categories and government verification."
+    ],
+    "manualChecks": [
+      "Verify cultivable land ownership and relevant land records with the State/UT authority.",
+      "Verify the scheme's family definition and land-record requirements.",
+      "Check all official exclusion categories, including institutional landholders, specified public-office holders, specified government employees and pensioners, income-tax payers, specified practising professionals and applicable NRI exclusions.",
+      "Verify eKYC and beneficiary status on the official portal."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Land ownership or cultivable-land records",
+      "Identity and other beneficiary details requested by the State/UT registration process",
+      "Bank account details",
+      "eKYC completion through an official supported method"
+    ],
+    "applicationSteps": [
+      "Check the official PM-KISAN eligibility and exclusion rules.",
+      "Use the official New Farmer Registration route or the State/UT-designated process.",
+      "Submit the required land and beneficiary details for State/UT verification.",
+      "Complete mandatory eKYC and use the official portal to check beneficiary status."
+    ],
+    "officialApplicationUrl": "https://pmkisan.gov.in/",
+    "sources": [
+      {
+        "title": "PM-KISAN official portal",
+        "url": "https://pmkisan.gov.in/",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "PM-KISAN Scheme Operational Guidelines (revised 29 March 2020)",
+        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+        "checkedAt": "2026-12-12"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The official portal showed current scheme information and the 24th instalment release dated 30 October 2026 when checked. Beneficiary eligibility remains subject to State/UT verification."
+  },
+  {
+    "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi",
+    "name": "PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi",
+    "department": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+    "category": "Post-matric scholarship",
+    "geographicalCoverage": "Delhi",
+    "description": "Financial assistance for eligible OBC, EBC and DNT students studying at post-matriculation or post-secondary level. The State/UT lays down the detailed selection procedure.",
+    "benefits": [
+      "Academic allowance from ₹5,000 to ₹20,000 according to the course category"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "conditions": [
+        {
+          "type": "state",
+          "states": [
+            "Delhi",
+            "NCT of Delhi"
+          ],
+          "label": "Delhi scheme listing"
+        },
+        {
+          "type": "income",
+          "max": 250000,
+          "inclusive": true,
+          "label": "Annual family income from all sources does not exceed ₹2,50,000"
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Applicant must belong to OBC, EBC or DNT category.",
+      "Applicant must be studying at post-matriculation or post-secondary stage.",
+      "Annual family income from all sources must not exceed ₹2,50,000.",
+      "Detailed selection and document procedures are set by the State/UT."
+    ],
+    "manualChecks": [
+      "Verify the applicant's OBC, EBC or DNT category using the competent authority's certificate and applicable rules.",
+      "Verify the course and institution meet the applicable post-matric requirements.",
+      "Verify the current Delhi application and document instructions on NSP and the Delhi department portal.",
+      "Verify income documentation and any additional State/UT conditions."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Category certificate issued by the competent authority",
+      "Current family income certificate in the prescribed format",
+      "Previous and current academic records",
+      "Admission or bonafide certificate from the institution",
+      "Bank and identity details requested by the National Scholarship Portal"
+    ],
+    "applicationSteps": [
+      "Open the Delhi schemes listing on the National Scholarship Portal.",
+      "Complete or use the required NSP One Time Registration.",
+      "Select the PM YASASVI Post-Matric Scholarship entry for Delhi.",
+      "Submit the application and requested category, income and academic documents.",
+      "Complete institute and State/UT verification through the portal."
+    ],
+    "officialApplicationUrl": "https://scholarships.gov.in/allschemesdomicile?stateidschems=76",
+    "sources": [
+      {
+        "title": "Annual Report 2025-26 — PM YASASVI Post-Matric Scholarship, Ministry of Social Justice and Empowerment",
+        "url": "https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "National Scholarship Portal — Delhi schemes, Academic Year 2026-27",
+        "url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=76",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi — Services and Schemes",
+        "url": "https://scstwelfare.delhi.gov.in/scstwelfare/services-schemes",
+        "checkedAt": "2026-12-12"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The NSP Delhi listing showed the 2026-27 application window open through 15 February 2027 when checked. The Ministry's 2025-26 Annual Report states the income ceiling and allowance range; confirm current Delhi-specific instructions before applying."
+  },
+  {
+    "id": "pm-yasasvi-top-class-college-obc-ebc-dnt",
+    "name": "PM YASASVI — Top Class College Education for OBC, EBC and DNT Students",
+    "department": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+    "category": "Higher education scholarship",
+    "geographicalCoverage": "All India",
+    "description": "A central-sector scholarship supporting eligible OBC, EBC and DNT students admitted to full-time prescribed courses at institutions notified by the Ministry.",
+    "benefits": [
+      "Financial support for eligible students at notified institutions",
+      "Support may include tuition and non-refundable fees, living expenses, books and computer assistance, subject to current scheme ceilings and rules"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "conditions": [
+        {
+          "type": "income",
+          "max": 250000,
+          "inclusive": true,
+          "label": "Total annual family income from all sources is up to ₹2,50,000"
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Applicant must belong to OBC, EBC or DNT category.",
+      "Applicant must be admitted to a full-time prescribed course at an institution notified by the Ministry.",
+      "Annual family income from all sources must be up to ₹2,50,000.",
+      "Selection is subject to institution-wise scholarship slots and merit rules."
+    ],
+    "manualChecks": [
+      "Verify the applicant's OBC, EBC or DNT category and certificate.",
+      "Verify the institution appears on the current academic-year notified list.",
+      "Verify the course is full-time and prescribed under the scheme.",
+      "Verify institution-wise slot availability and inter-se merit requirements.",
+      "Verify the sibling-benefit restriction and annual renewal/performance conditions."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Category certificate",
+      "Family income certificate",
+      "Admission proof and course details",
+      "Academic records required for institution merit selection",
+      "Institution verification and any prescribed affidavit or declarations",
+      "Bank and identity details requested by NSP"
+    ],
+    "applicationSteps": [
+      "Read the current Ministry guidelines and institution list for the academic year.",
+      "Complete or use the required National Scholarship Portal registration.",
+      "Select the Top Class College Education component when available for the applicant's academic year.",
+      "Submit the category, income, admission and academic information requested.",
+      "Complete institute and Ministry/portal verification; renew annually as required."
+    ],
+    "officialApplicationUrl": "https://scholarships.gov.in/",
+    "sources": [
+      {
+        "title": "Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students — Guidelines (as amended from 2023-24)",
+        "url": "https://www.socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "Annual Report 2025-26 — PM YASASVI Top Class College Education",
+        "url": "https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "Department of Social Justice and Empowerment — 2026-27 Top Class College institution/slot notice",
+        "url": "https://socialjustice.gov.in/whats-new/1493",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "title": "National Scholarship Portal — All Scholarships, Academic Year 2026-27",
+        "url": "https://scholarships.gov.in/All-Scholarships",
+        "checkedAt": "2026-12-12"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The Ministry published a 2026-27 institution/slot update in July 2026. The NSP listing showed the 2026-27 application window open through 31 December 2026 when checked."
+  }
+]
