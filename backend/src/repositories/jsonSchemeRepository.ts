@@ -38,10 +38,13 @@ function coversState(condition: Condition, requestedState: string): boolean {
       return normalizedState === 'allindia' || normalizedState === requestedState;
     });
   }
-  if (condition.type === 'AND' || condition.type === 'OR') {
+  if (condition.type === 'AND') {
+    return condition.conditions.every((child) => coversState(child, requestedState));
+  }
+  if (condition.type === 'OR') {
     return condition.conditions.some((child) => coversState(child, requestedState));
   }
-  return false;
+  return true;
 }
 
 function normalize(value: string): string {

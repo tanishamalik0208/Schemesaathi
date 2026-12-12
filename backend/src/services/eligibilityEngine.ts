@@ -81,7 +81,8 @@ export function evaluateCondition(condition: Condition, profile: Profile): Condi
     case 'state': {
       if (!profile.state) return unknown(condition.label, 'state', 'State is missing.');
       const state = normaliseState(profile.state);
-      const pass = condition.states.some((item) => normaliseState(item) === state);
+      const coveredStates = condition.states.map(normaliseState);
+      const pass = coveredStates.includes('all india') || coveredStates.includes(state);
       return {
         label: condition.label,
         status: pass ? 'PASS' : 'FAIL',

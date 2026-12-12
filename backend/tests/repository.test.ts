@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import { JsonSchemeRepository } from '../src/repositories/jsonSchemeRepository.js';
+import type { Condition, Scheme } from '../src/types/scheme.js';
+
+function makeScheme(id: string, eligibility: Condition): Scheme {
+  return {
+    id,
+    name: id,
+    department: 'Test department',
+    category: 'Test',
+    description: 'Repository test fixture.',
+    benefits: [],
+    eligibility,
+    eligibilitySummary: [],
+    documents: [],
+    applicationProcess: [],
+    applicationUrl: null,
+    informationSources: [],
+    verification: { status: 'demo', lastCheckedAt: '2026-01-01', sources: [] },
+    status: 'Active',
+    lastCheckedAt: '2026-01-01',
+    disclaimer: 'Test fixture only.',
+  };
+}
+
+function stateRule(...states: string[]): Condition {
+  return { type: 'state', states, label: 'State coverage' };
+}
+
+function matchingIds(schemes: Scheme[], state: string): string[] {
+  return new JsonSchemeRepository(schemes).searchAndFilter({ state }).map((scheme) => scheme.id);
+}
+
+describe('JSON scheme repository state filtering', () => {
+  it('requires all state conditions in AND groups while ignoring non-state conditions', () => {
+    const schemes = [
+      makeScheme('delhi-and-age', {
+        type: 'AND',
+        label: 'Delhi and adult',
+        conditions: [
+          stateRule('Delhi'),
+          { type: 'age', min: 18, label: 'Adult applicant' },
+        ],
+      }),
+      makeScheme('conflicting-and', {
+        type: 'AND',
+        label: 'Conflicting states',
+        conditions: [stateRule('Delhi'), stateRule('Punjab')],
+      }),
+    ];
+
+    expect(matchingIds(schemes, 'Delhi')).toEqual(['delhi-and-age']);
+    expect(matchingIds(schemes, 'Punjab')).toEqual([]);
+  });
+
+  it('matches any covered branch in OR groups and keeps unrestricted branches available', () => {
+    const schemes = [
+      makeScheme('delhi-or-punjab', {
+        type: 'OR',
+        label: 'Delhi or Punjab',
+        conditions: [stateRule('Delhi'), stateRule('Punjab')],
+      }),
+      makeScheme('delhi-or-occupation', {
+        type: 'OR',
+        label: 'Delhi or farmer',
+        conditions: [
+          stateRule('Delhi'),
+          { type: 'occupation', values: ['farmer'], label: 'Farmer' },
+        ],
+      }),
+      makeScheme('all-india', stateRule('All India')),
+      makeScheme('no-state-rule', { type: 'age', min: 18, label: 'Adult applicant' }),
+    ];
+
+    expect(matchingIds(schemes, 'Delhi')).toEqual(['delhi-or-punjab', 'delhi-or-occupation', 'all-india', 'no-state-rule']);
+    expect(matchingIds(schemes, 'Punjab')).toEqual(['delhi-or-punjab', 'delhi-or-occupation', 'all-india', 'no-state-rule']);
+    expect(matchingIds(schemes, 'Haryana')).toEqual(['delhi-or-occupation', 'all-india', 'no-state-rule']);
+  });
+});
