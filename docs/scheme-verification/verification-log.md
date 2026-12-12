@@ -1,6 +1,6 @@
 # Government Scheme Verification Log
 
-Checked on 2026-12-12. This log records only official government sources inspected for this dataset.
+Checked on 2026-12-12. This log records official government sources inspected for the dataset.
 
 ## Summary
 
@@ -10,102 +10,92 @@ Checked on 2026-12-12. This log records only official government sources inspect
 | Needs review | 0 |
 | Demo | 0 |
 
-All eight records are marked `verified` because they have a relevant official government source checked on 2026-12-12. The records still distinguish confirmed details from unknown fields; `verified` does not mean every possible detail has been confirmed.
+All eight records are marked `verified` because they have relevant official government sources checked on 2026-12-12. `verified` does not mean every possible field is confirmed; uncertain details remain explicit.
 
-## 1. Pradhan Mantri Kisan Samman Nidhi
+## 1. Delhi Lakhpati Bitiya Scheme
 
-- Department: Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare
-- Source: [PM-KISAN official portal](https://pmkisan.gov.in/)
-- Publisher: Department of Agriculture & Farmers Welfare
+- Department: Department of Women and Child Development, Government of NCT of Delhi
+- Sources: [FAQ](https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/dlbs-faqs_0001.pdf), [department page](https://wcd.delhi.gov.in/wcd/delhi-ladli-schemes-2008), [Delhi Gazette rules](https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/271457.pdf)
 - Date checked: 2026-12-12
-- Details verified: Official scheme name and department, registered-farmer programme, mandatory eKYC, current portal and beneficiary information.
-- Details not verified: Benefit amount, complete exclusion rules, current application-window dates.
+- Details verified: Scheme name, department, staged financial assistance, income ceiling, Delhi residence, and application requirements.
+- Details not verified: Live portal availability and current application-date status.
 - Verification status: `verified`
-- Outstanding research questions: Confirm current benefit amount and complete eligibility/exclusion rules from a dated guideline.
+- Outstanding research: Confirm the live portal and current application deadline.
 
-## 2. Pradhan Mantri Ujjwala Yojana
-
-- Department: Ministry of Petroleum and Natural Gas
-- Source: [PMUY official portal](https://pmuy.gov.in/index.aspx)
-- Publisher: Ministry of Petroleum and Natural Gas
-- Date checked: 2026-12-12
-- Details verified: Woman applicant, minimum age 18, no other household LPG connection, deprivation declaration, listed documents, cash assistance amounts, free first refill/stove, and official application links.
-- Details not verified: Current application-window dates and temporary route availability.
-- Verification status: `verified`
-- Outstanding research questions: Confirm whether a particular OMC application route is temporarily unavailable.
-
-## 3. National Scholarship Portal
+## 2. PM-USP Central Sector Scheme of Scholarship for College and University Students
 
 - Department: Department of Higher Education, Ministry of Education
-- Source: [National Scholarship Portal](https://scholarships.gov.in/)
-- Publisher: Department of Higher Education
+- Sources: [FAQ](https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf), [guidelines](https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines_updated.pdf), [NSP listing](https://scholarships.gov.in/All-Scholarships)
 - Date checked: 2026-12-12
-- Details verified: Portal purpose, student-facing OTR, Aadhaar/Aadhaar Enrollment ID route, and current application announcement.
-- Details not verified: Individual scholarship eligibility, income ceilings, age limits, and deadlines.
+- Details verified: Benefit amounts, income ceiling, degree-course conditions, application route, and 2026-27 application-window announcement.
+- Details not verified: Board-percentile and institution-recognition details for each applicant.
 - Verification status: `verified`
-- Outstanding research questions: Add individual scholarship records only after each scheme's official guideline is checked.
+- Outstanding research: Keep board percentile and renewal conditions as manual checks.
 
-## 4. PM Street Vendor's AtmaNirbhar Nidhi
+## 3. Pradhan Mantri Ujjwala Yojana
+
+- Department: Ministry of Petroleum and Natural Gas
+- Sources: [New Ujjwala 2.0 connection](https://pmuy.gov.in/Ujjwala2.html), [eligibility](https://pmuy.gov.in/about.html), [FAQ](https://pmuy.gov.in/faq.html)
+- Date checked: 2026-12-12
+- Details verified: Minimum age, adult-woman applicant, no household LPG connection, deprivation declaration, documents, and application route.
+- Details not verified: Current connection availability and application-window dates.
+- Verification status: `verified`
+- Outstanding research: Confirm distributor availability before application.
+
+## 4. Pradhan Mantri Kisan Samman Nidhi
+
+- Department: Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare
+- Sources: [official portal](https://pmkisan.gov.in/), [operational guidelines](https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf)
+- Date checked: 2026-12-12
+- Details verified: Scheme name, department, income-support structure, landholding-related eligibility, and current official portal.
+- Details not verified: Complete exclusions and current application-window dates.
+- Verification status: `verified`
+- Outstanding research: Confirm complete eligibility exclusions and current application dates.
+
+## 5. PM YASASVI Post-Matric Scholarship for OBC, EBC and DNT Students — Delhi
+
+- Department: Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi
+- Sources: [annual report](https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf), [NSP Delhi listing](https://scholarships.gov.in/allschemesdomicile?stateidschems=76), [Delhi department page](https://scstwelfare.delhi.gov.in/scstwelfare/services-schemes)
+- Date checked: 2026-12-12
+- Details verified: Delhi-specific listing, income ceiling, allowance range, and 2026-27 application-window announcement.
+- Details not verified: Applicant-specific caste/category, domicile, institution and renewal conditions.
+- Verification status: `verified`
+- Outstanding research: Confirm current Delhi-specific instructions before application.
+
+## 6. PM YASASVI Top Class College Education for OBC, EBC and DNT Students
+
+- Department: Ministry of Social Justice and Empowerment
+- Sources: [guidelines](https://www.socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf), [annual report](https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf), [2026-27 notice](https://socialjustice.gov.in/whats-new/1493), [NSP listing](https://scholarships.gov.in/All-Scholarships)
+- Date checked: 2026-12-12
+- Details verified: Scheme purpose, benefit structure, 2026-27 institution/slot update, and application-window announcement.
+- Details not verified: Applicant-specific admission, course, income and institution conditions.
+- Verification status: `verified`
+- Outstanding research: Keep admission, course and institution checks as manual review.
+
+## 7. PM Street Vendor's AtmaNirbhar Nidhi
 
 - Department: Ministry of Housing and Urban Affairs
 - Source: [PM SVANidhi official portal](https://pmsvanidhi.mohua.gov.in/)
-- Publisher: Ministry of Housing and Urban Affairs
 - Date checked: 2026-12-12
-- Details verified: Scheme name and ministry, street-vendor purpose, notified-State/UT requirement, survey-status route, loan application routes, and 15k/25k/50k tranche applications.
+- Details verified: Scheme name and ministry, street-vendor purpose, notified geography, application routes, and 15k/25k/50k tranche applications.
 - Details not verified: Complete document list and current application-window dates.
 - Verification status: `verified`
-- Outstanding research questions: Confirm complete document and current application-window requirements from a dated guideline.
+- Outstanding research: Confirm complete document requirements and current window dates.
 
-## 5. PM Vishwakarma
+## 8. PM Vishwakarma
 
 - Department: Ministry of Micro, Small and Medium Enterprises
-- Sources:
-  - [PM Vishwakarma official FAQ](https://pmvishwakarma.gov.in/Home/FAQ)
-  - [PM Vishwakarma official registration procedure](https://pmvishwakarma.gov.in/Home/HowToRegister)
-- Publisher: Ministry of Micro, Small and Medium Enterprises
+- Sources: [official FAQ](https://pmvishwakarma.gov.in/Home/FAQ), [registration procedure](https://pmvishwakarma.gov.in/Home/HowToRegister)
 - Date checked: 2026-12-12
-- Details verified: 18 eligible trades, minimum age 18, government-service and past-loan exclusions, one-member-per-family rule, required documents, recognition, toolkit incentive, credit support, and official verification procedure.
+- Details verified: 18 eligible trades, minimum age 18, government-service and past-loan exclusions, one-member-per-family rule, documents, benefits, and verification procedure.
 - Details not verified: Current application-window dates and temporary route availability.
 - Verification status: `verified`
-- Outstanding research questions: Confirm current application-window dates and whether registration is temporarily unavailable.
-
-## 6. Pradhan Mantri MUDRA Yojana
-
-- Department: Department of Financial Services, Ministry of Finance
-- Source: [MUDRA official portal](https://www.mudra.org.in/)
-- Publisher: Micro Units Development & Refinance Agency Ltd.
-- Date checked: 2026-12-12
-- Details verified: Scheme name and responsible agency, micro-enterprise credit framework, and official portal availability.
-- Details not verified: Complete eligibility conditions, current loan limits, required documents, and application-window dates.
-- Verification status: `verified`
-- Outstanding research questions: Add a dated official guideline or notification before encoding detailed eligibility or loan limits.
-
-## 7. DigiLocker
-
-- Department: Ministry of Electronics and Information Technology
-- Source: [DigiLocker official portal](https://www.digilocker.gov.in/)
-- Publisher: Ministry of Electronics and Information Technology
-- Date checked: 2026-12-12
-- Details verified: Platform purpose, government-issued document access/sharing/verifying, and official portal availability.
-- Details not verified: Registration eligibility, required identity details, and complete document list.
-- Verification status: `verified`
-- Outstanding research questions: Confirm registration eligibility and required identity details from an official help page or policy.
-
-## 8. Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana
-
-- Department: National Health Authority
-- Source: [National Health Authority official portal](https://nha.gov.in/)
-- Publisher: National Health Authority
-- Date checked: 2026-12-12
-- Details verified: NHA responsibility for Ayushman Bharat PM-JAY and official PM-JAY service availability.
-- Details not verified: Beneficiary eligibility criteria, income ceiling, age restrictions, required documents, and current application-window dates.
-- Verification status: `verified`
-- Outstanding research questions: Add a dated official PM-JAY beneficiary guideline before encoding eligibility conditions.
+- Outstanding research: Confirm current application-window dates and route availability.
 
 ## Source Quality Rules
 
 - Every source URL is an official government or government-agency URL.
-- Source records include a publisher, exact URL, checked date, and supported claims.
-- `verified` means the relevant official source was inspected for the record; it does not imply that every field is confirmed.
-- Missing or uncertain information is represented by `unknownFields`, null values, or omitted eligibility rules.
-- No scheme is marked inactive merely because an application window is uncertain.
+- Source records include an ID, title, publisher, exact URL, checked date, and supported claims.
+- Every condition carries source references.
+- `verified` means the relevant official source was inspected; it does not imply every field is confirmed.
+- Missing or uncertain information remains explicit through `manualChecks`, `unknownFields`, or null application URLs.

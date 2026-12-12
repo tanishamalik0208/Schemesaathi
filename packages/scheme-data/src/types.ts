@@ -1,6 +1,6 @@
 /**
- * Eligibility contracts intentionally mirror backend/src/types/scheme.ts.
- * Keep these unions aligned with the backend until a shared package is agreed.
+ * Eligibility contracts mirror backend/src/types/scheme.ts.
+ * sourceIds add package-local traceability without changing the backend shape.
  */
 export interface Profile {
   age?: number;
@@ -15,26 +15,36 @@ export interface Profile {
   confirmedFields?: string[];
 }
 
-export type BooleanProfileField = "isBpl" | "hasLpgConnection";
+export type BooleanProfileField = 'isBpl' | 'hasLpgConnection';
+
+interface ConditionBase {
+  label: string;
+  sourceIds: string[];
+}
 
 export type Condition =
-  | { type: "age"; min?: number; max?: number; inclusive?: boolean; label: string }
-  | { type: "income"; max?: number; min?: number; inclusive?: boolean; label: string }
-  | { type: "state"; states: string[]; label: string }
-  | { type: "occupation"; values: string[]; label: string }
-  | { type: "education"; values: string[]; label: string }
-  | { type: "boolean"; field: BooleanProfileField; value: boolean; label: string }
-  | { type: "AND"; conditions: Condition[]; label: string }
-  | { type: "OR"; conditions: Condition[]; label: string };
+  | ({ type: 'age'; min?: number; max?: number; inclusive?: boolean } & ConditionBase)
+  | ({ type: 'income'; max?: number; min?: number; inclusive?: boolean } & ConditionBase)
+  | ({ type: 'state'; states: string[] } & ConditionBase)
+  | ({ type: 'occupation'; values: string[] } & ConditionBase)
+  | ({ type: 'education'; values: string[] } & ConditionBase)
+  | ({ type: 'boolean'; field: BooleanProfileField; value: boolean } & ConditionBase)
+  | ({ type: 'AND'; conditions: Condition[] } & ConditionBase)
+  | ({ type: 'OR'; conditions: Condition[] } & ConditionBase);
 
-export type VerificationStatus = "verified" | "needs_review" | "demo";
-export type SchemeStatus = "active" | "limited_or_review" | "closed" | "unknown";
-export type EvaluationMode = "manual_review_required" | "automated_supported";
+export type VerificationStatus = 'verified' | 'needs_review' | 'demo';
+export type SchemeStatus = 'active' | 'limited_or_review' | 'closed' | 'unknown';
+export type EvaluationMode = 'manual_review_required' | 'automated_supported';
+export type ApplicationWindowStatus = 'open' | 'closed' | 'not_applicable' | 'unknown';
+export type ApplicationAvailability = 'available' | 'unavailable' | 'unknown';
 
 export interface SchemeSource {
+  id: string;
   title: string;
   url: string;
+  publisher: string;
   checkedAt: string;
+  supportedClaims: string[];
 }
 
 export interface Scheme {
@@ -42,24 +52,17 @@ export interface Scheme {
   name: string;
   department: string;
   category: string;
-  geographicalCoverage: "Delhi" | "All India";
+  geographicalCoverage: 'Delhi' | 'All India';
   description: string;
   benefits: string[];
   eligibility: Condition;
   eligibilitySummary: string[];
-  /**
-   * Conditions that the current backend Profile/Condition model cannot fully
-   * evaluate (for example caste, board percentile, birth place or institution).
-   */
   manualChecks: string[];
-  /**
-   * manual_review_required means an automated partial match must never be
-   * presented as confirmed eligibility.
-   */
   evaluationMode: EvaluationMode;
   requiredDocuments: string[];
   applicationSteps: string[];
   officialApplicationUrl: string | null;
+  officialApplicationUrlSourceId: string | null;
   sources: SchemeSource[];
   verification: {
     status: VerificationStatus;
@@ -67,4 +70,7 @@ export interface Scheme {
   };
   schemeStatus: SchemeStatus;
   statusNote: string;
+  applicationWindow: ApplicationWindowStatus;
+  applicationAvailability: ApplicationAvailability;
+  unknownFields: string[];
 }

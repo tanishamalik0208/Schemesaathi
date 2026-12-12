@@ -1,7 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { schemes } from '../src/index.js';
-import { validateSchemes } from '../src/schema.js';
+import { isCondition, validateScheme, validateSchemes } from '../src/schema.js';
+import type { Condition } from '../src/types.js';
+
+function conditionSourceIds(condition: Condition): string[] {
+  const ids = [...condition.sourceIds];
+  if (condition.type === 'AND' || condition.type === 'OR') {
+    condition.conditions.forEach((child) => ids.push(...conditionSourceIds(child)));
+  }
+  return ids;
+}
 
 describe('scheme dataset', () => {
   it('imports and validates the dataset', () => {
@@ -33,9 +42,9 @@ describe('scheme dataset', () => {
       for (const source of scheme.sources) {
         expect(source.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
-      for (const rule of scheme.eligibility) {
-        expect(rule.sourceIds.every((id) => scheme.sources.some((source) => source.id === id))).toBe(true);
-      }
+      expect(isCondition(scheme.eligibility)).toBe(true);
+      expect(conditionSourceIds(scheme.eligibility).every((id) =>
+        scheme.sources.some((source) => source.id === id))).toBe(true);
     }
   });
 
@@ -49,17 +58,17 @@ describe('scheme dataset', () => {
   it('rejects invalid verification statuses', () => {
     const invalid = structuredClone(schemes[0]) as Record<string, unknown>;
     invalid.verification = { status: 'not-a-status', lastCheckedAt: '2026-12-12' };
-    expect(validateSchemes([invalid]).some((error) => error.field === 'verification.status')).toBe(true);
+    expect(validateScheme(invalid).some((error) => error.includes('verification.status'))).toBe(true);
   });
 
   it('detects duplicate records', () => {
-    expect(validateSchemes([schemes[0], schemes[0]]).some((error) => error.field === 'id')).toBe(true);
+    expect(validateSchemes([schemes[0], schemes[0]]).some((error) => error.includes('Duplicate scheme id'))).toBe(true);
   });
 
   it('detects broken source references', () => {
     const invalid = structuredClone(schemes[0]) as Record<string, unknown>;
-    const benefit = (invalid.benefits as Array<Record<string, unknown>>)[0];
-    benefit.sourceIds = ['missing-source'];
-    expect(validateSchemes([invalid]).some((error) => error.field === 'benefits[0].sourceIds')).toBe(true);
+    const eligibility = invalid.eligibility as Record<string, unknown>;
+    eligibility.sourceIds = ['missing-source'];
+    expect(validateScheme(invalid).some((error) => error.includes('source reference'))).toBe(true);
   });
 });

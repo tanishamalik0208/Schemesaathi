@@ -2,7 +2,7 @@
 
 ## Repository Audit
 
-- Root package: npm workspaces currently contain only `frontend` and `backend`.
+- Root package: npm workspaces contain only `frontend` and `backend`.
 - Root package-lock: npm lockfile is present.
 - Backend package: TypeScript ESM, `tsc`, Vitest, and ESLint.
 - Frontend package: TypeScript ESM, Vite, Vitest, and React.
@@ -22,39 +22,35 @@ The backend `Scheme` contract uses:
 - `lastCheckedAt`
 - `eligibility` as a nested `Condition`
 
-The frontend `Scheme` contract uses the same legacy field names, but marks most fields optional. It also expects `verification.status`, `informationSources`, and `status`.
+The frontend `Scheme` contract uses the same legacy field names, but marks most fields optional.
 
-## Proposed Package Schema
+## Package Schema
 
-The standalone package uses:
+The package intentionally mirrors the backend `Condition` union:
 
-- `officialApplicationUrl`
+- `age`
+- `income`
+- `state`
+- `occupation`
+- `education`
+- `boolean`
+- `AND`
+- `OR`
+
+Package-local additions are:
+
+- `sourceIds` on every condition
+- `id`, `publisher`, and `supportedClaims` on sources
 - `officialApplicationUrlSourceId`
-- `sources`
-- `verification`
-- `schemeStatus`
 - `applicationWindow`
 - `applicationAvailability`
-- `eligibility` as a flat array of traceable rules
+- `unknownFields`
 
-The package deliberately keeps source traceability and operational status separate. It also represents unavailable details with `null`, empty arrays, or `unknownFields`.
+These additions support traceability and operational-status separation without changing the backend condition model.
 
-## Eligibility Operator Compatibility
+## Eligibility Compatibility
 
-The new schema supports:
-
-- `equals`
-- `not_equals`
-- `greater_than`
-- `greater_than_or_equal`
-- `less_than`
-- `less_than_or_equal`
-- `in`
-- `not_in`
-- `between`
-- `exists`
-
-The existing backend engine can evaluate only:
+The package condition model is directly compatible with the existing backend engine for:
 
 - Age bounds
 - Income bounds
@@ -64,22 +60,16 @@ The existing backend engine can evaluate only:
 - Boolean field equality
 - Nested `AND` / `OR`
 
-The package's generic rules are not directly compatible with the existing `Condition` type. A future adapter should:
+The package uses `sourceIds` to trace each condition. Existing backend conditions do not contain source IDs, so an adapter should remove package-only traceability fields when converting to the backend contract.
 
-1. Map `age` rules to the existing `age` condition.
-2. Map `annualIncome` rules to the existing `income` condition.
-3. Map `state`, `occupation`, and `education` `in` rules to existing list conditions.
-4. Map boolean `equals` rules to existing boolean conditions.
-5. Treat all mandatory package rules as an `AND` group.
-6. Explicitly decide how optional rules map to `OR` or are excluded.
-7. Reject unsupported fields or operators instead of silently coercing them.
+Manual review remains explicit:
 
-No backend eligibility-engine change was made because the assignment forbids modifying `backend/`.
+- `manualChecks` records conditions that the current engine cannot evaluate.
+- `evaluationMode: manual_review_required` prevents partial automated matches from being presented as confirmed eligibility.
 
 ## Integration Conflicts
 
-- Field-name differences require an adapter (`applicationUrl` vs `officialApplicationUrl`; `status` vs `schemeStatus`).
-- The new flat eligibility rules require conversion to existing nested `Condition` objects.
+- Field-name differences remain (`applicationUrl` vs `officialApplicationUrl`; `status` vs `schemeStatus`).
 - The existing frontend contract does not expose `applicationWindow` or `applicationAvailability`.
 - Existing API response types are shared contracts and were not changed.
 - The root workspace does not include `packages/scheme-data`. Adding it to root npm workspaces would require changing a prohibited root file.
@@ -90,28 +80,38 @@ Anshul's backend should:
 
 - Add a package import only after root workspace configuration is approved.
 - Convert package records to the existing backend API shape.
-- Convert eligibility rules to existing `Condition` objects with a supported adapter.
-- Keep source and verification metadata in the API response.
+- Keep `Condition` structure unchanged.
+- Remove package-only `sourceIds` from backend conditions, or add a separate source map.
+- Preserve `manualChecks` and `evaluationMode`.
 
 Tanisha's frontend should:
 
 - Continue consuming the existing API shape.
 - Add optional fields only when the backend explicitly exposes them.
 - Display `applicationWindow` and `applicationAvailability` separately from `schemeStatus`.
-- Preserve the existing demo/needs-review behavior.
+- Preserve existing demo/needs-review behavior.
 
-## Build and Test Commands
+## Validation
 
-The package is standalone and defines:
+The package validates:
 
-- `npm run build --prefix packages/scheme-data`
-- `npm run test --prefix packages/scheme-data`
-- `npm run typecheck --prefix packages/scheme-data`
+- Required fields
+- Unique scheme IDs
+- Unique source IDs
+- Valid verification status
+- Valid source URLs and dates
+- Valid eligibility condition structures
+- Resolvable condition source references
+- Valid scheme status
+- Valid application-window and availability statuses
+- Official source presence for verified records
+- Broken internal references
+- Duplicate records
 
-No root scripts or root workspace configuration were changed.
-
-Executed results:
+## Executed Results
 
 - Build: passed (`tsc -p tsconfig.json`)
 - Typecheck: passed (`tsc -p tsconfig.json --noEmit`)
 - Tests: passed (9 tests in 1 test file)
+
+No root scripts or root workspace configuration were changed.

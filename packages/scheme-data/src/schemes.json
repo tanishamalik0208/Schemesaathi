@@ -21,14 +21,23 @@
             "Delhi",
             "NCT of Delhi"
           ],
-          "label": "Delhi geographical requirement"
+          "label": "Delhi geographical requirement",
+          "sourceIds": [
+            "delhi-lakhpati-bitiya-source-1"
+          ]
         },
         {
           "type": "income",
           "max": 120000,
           "inclusive": true,
-          "label": "Annual family income is not more than ₹1,20,000"
+          "label": "Annual family income is not more than ₹1,20,000",
+          "sourceIds": [
+            "delhi-lakhpati-bitiya-source-1"
+          ]
         }
+      ],
+      "sourceIds": [
+        "delhi-lakhpati-bitiya-source-1"
       ]
     },
     "eligibilitySummary": [
@@ -66,19 +75,34 @@
     "officialApplicationUrl": "https://delhilakhpatibiyawcd.sbilife.co.in/#/Home",
     "sources": [
       {
+        "id": "delhi-lakhpati-bitiya-source-1",
         "title": "Frequently Asked Questions under Delhi Lakhpati Bitiya Scheme",
         "url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/dlbs-faqs_0001.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Women and Child Development, Government of NCT of Delhi",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Delhi Lakhpati Bitiya Scheme: Frequently Asked Questions under Delhi Lakhpati Bitiya Scheme"
+        ]
       },
       {
+        "id": "delhi-lakhpati-bitiya-source-2",
         "title": "Delhi Lakhpati Bitiya Scheme — Department of Women and Child Development, Delhi",
         "url": "https://wcd.delhi.gov.in/wcd/delhi-ladli-schemes-2008",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Women and Child Development, Government of NCT of Delhi",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Delhi Lakhpati Bitiya Scheme: Delhi Lakhpati Bitiya Scheme — Department of Women and Child Development, Delhi"
+        ]
       },
       {
+        "id": "delhi-lakhpati-bitiya-source-3",
         "title": "Delhi Gazette — Delhi Lakhpati Bitiya Scheme Rules",
         "url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/271457.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Women and Child Development, Government of NCT of Delhi",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Delhi Lakhpati Bitiya Scheme: Delhi Gazette — Delhi Lakhpati Bitiya Scheme Rules"
+        ]
       }
     ],
     "verification": {
@@ -86,7 +110,13 @@
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The Delhi WCD site listed a 31 December 2026 application-date extension notice when checked. Confirm the live portal before applying."
+    "statusNote": "The Delhi WCD site listed a 31 December 2026 application-date extension notice when checked. Confirm the live portal before applying.",
+    "officialApplicationUrlSourceId": "delhi-lakhpati-bitiya-source-1",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates"
+    ]
   },
   {
     "id": "pm-usp-csss",
@@ -108,8 +138,14 @@
           "type": "income",
           "max": 450000,
           "inclusive": true,
-          "label": "Gross parental/family income is up to ₹4,50,000 per year"
+          "label": "Gross parental/family income is up to ₹4,50,000 per year",
+          "sourceIds": [
+            "pm-usp-csss-source-1"
+          ]
         }
+      ],
+      "sourceIds": [
+        "pm-usp-csss-source-1"
       ]
     },
     "eligibilitySummary": [
@@ -143,19 +179,34 @@
     "officialApplicationUrl": "https://scholarships.gov.in/",
     "sources": [
       {
+        "id": "pm-usp-csss-source-1",
         "title": "PM-USP CSSS FAQs 2025-26 — Ministry of Education",
         "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students: PM-USP CSSS FAQs 2025-26 — Ministry of Education"
+        ]
       },
       {
+        "id": "pm-usp-csss-source-2",
         "title": "PM-USP CSSS Guidelines — applicable from academic year 2022-23 onwards",
         "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/PM_USP_CSSS_guidelines_updated.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students: PM-USP CSSS Guidelines — applicable from academic year 2022-23 onwards"
+        ]
       },
       {
+        "id": "pm-usp-csss-source-3",
         "title": "National Scholarship Portal — All Scholarships / Academic Year 2026-27",
         "url": "https://scholarships.gov.in/All-Scholarships",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) — Central Sector Scheme of Scholarship for College and University Students: National Scholarship Portal — All Scholarships / Academic Year 2026-27"
+        ]
       }
     ],
     "verification": {
@@ -163,7 +214,13 @@
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The National Scholarship Portal listing showed the 2026-27 student application window open through 31 December 2026 when checked."
+    "statusNote": "The National Scholarship Portal listing showed the 2026-27 student application window open through 31 December 2026 when checked.",
+    "officialApplicationUrlSourceId": "pm-usp-csss-source-1",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates"
+    ]
   },
   {
     "id": "pm-ujjwala-yojana",
@@ -183,14 +240,23 @@
         {
           "type": "age",
           "min": 18,
-          "label": "Applicant is at least 18 years old"
+          "label": "Applicant is at least 18 years old",
+          "sourceIds": [
+            "pm-ujjwala-yojana-source-1"
+          ]
         },
         {
           "type": "boolean",
           "field": "hasLpgConnection",
           "value": false,
-          "label": "No existing LPG connection in the household"
+          "label": "No existing LPG connection in the household",
+          "sourceIds": [
+            "pm-ujjwala-yojana-source-1"
+          ]
         }
+      ],
+      "sourceIds": [
+        "pm-ujjwala-yojana-source-1"
       ]
     },
     "eligibilitySummary": [
@@ -223,19 +289,34 @@
     "officialApplicationUrl": "https://pmuy.gov.in/Ujjwala2.html",
     "sources": [
       {
+        "id": "pm-ujjwala-yojana-source-1",
         "title": "PMUY — New Ujjwala 2.0 Connection",
         "url": "https://pmuy.gov.in/Ujjwala2.html",
-        "checkedAt": "2026-12-12"
+        "publisher": "Ministry of Petroleum and Natural Gas, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Ujjwala Yojana (PMUY): PMUY — New Ujjwala 2.0 Connection"
+        ]
       },
       {
+        "id": "pm-ujjwala-yojana-source-2",
         "title": "PMUY — About and Eligibility Criteria",
         "url": "https://pmuy.gov.in/about.html",
-        "checkedAt": "2026-12-12"
+        "publisher": "Ministry of Petroleum and Natural Gas, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Ujjwala Yojana (PMUY): PMUY — About and Eligibility Criteria"
+        ]
       },
       {
+        "id": "pm-ujjwala-yojana-source-3",
         "title": "PMUY — Frequently Asked Questions",
         "url": "https://pmuy.gov.in/faq.html",
-        "checkedAt": "2026-12-12"
+        "publisher": "Ministry of Petroleum and Natural Gas, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Ujjwala Yojana (PMUY): PMUY — Frequently Asked Questions"
+        ]
       }
     ],
     "verification": {
@@ -243,7 +324,14 @@
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The official PMUY pages displayed current eligibility and application information when checked; confirm connection availability with the authorised distributor."
+    "statusNote": "The official PMUY pages displayed current eligibility and application information when checked; confirm connection availability with the authorised distributor.",
+    "officialApplicationUrlSourceId": "pm-ujjwala-yojana-source-1",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "unknown",
+    "unknownFields": [
+      "Current application-window dates",
+      "Current connection availability"
+    ]
   },
   {
     "id": "pm-kisan",
@@ -266,8 +354,14 @@
             "kisaan",
             "agriculture"
           ],
-          "label": "Applicant identifies as a farmer"
+          "label": "Applicant identifies as a farmer",
+          "sourceIds": [
+            "pm-kisan-source-1"
+          ]
         }
+      ],
+      "sourceIds": [
+        "pm-kisan-source-1"
       ]
     },
     "eligibilitySummary": [
@@ -296,14 +390,24 @@
     "officialApplicationUrl": "https://pmkisan.gov.in/",
     "sources": [
       {
+        "id": "pm-kisan-source-1",
         "title": "PM-KISAN official portal",
         "url": "https://pmkisan.gov.in/",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Kisan Samman Nidhi (PM-KISAN): PM-KISAN official portal"
+        ]
       },
       {
+        "id": "pm-kisan-source-2",
         "title": "PM-KISAN Scheme Operational Guidelines (revised 29 March 2020)",
         "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for Pradhan Mantri Kisan Samman Nidhi (PM-KISAN): PM-KISAN Scheme Operational Guidelines (revised 29 March 2020)"
+        ]
       }
     ],
     "verification": {
@@ -311,7 +415,14 @@
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The official portal showed current scheme information and the 24th instalment release dated 30 October 2026 when checked. Beneficiary eligibility remains subject to State/UT verification."
+    "statusNote": "The official portal showed current scheme information and the 24th instalment release dated 30 October 2026 when checked. Beneficiary eligibility remains subject to State/UT verification.",
+    "officialApplicationUrlSourceId": "pm-kisan-source-1",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "unknown",
+    "unknownFields": [
+      "Complete eligibility exclusions",
+      "Current application-window dates"
+    ]
   },
   {
     "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi",
@@ -333,14 +444,23 @@
             "Delhi",
             "NCT of Delhi"
           ],
-          "label": "Delhi scheme listing"
+          "label": "Delhi scheme listing",
+          "sourceIds": [
+            "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1"
+          ]
         },
         {
           "type": "income",
           "max": 250000,
           "inclusive": true,
-          "label": "Annual family income from all sources does not exceed ₹2,50,000"
+          "label": "Annual family income from all sources does not exceed ₹2,50,000",
+          "sourceIds": [
+            "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1"
+          ]
         }
+      ],
+      "sourceIds": [
+        "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1"
       ]
     },
     "eligibilitySummary": [
@@ -373,19 +493,34 @@
     "officialApplicationUrl": "https://scholarships.gov.in/allschemesdomicile?stateidschems=76",
     "sources": [
       {
+        "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1",
         "title": "Annual Report 2025-26 — PM YASASVI Post-Matric Scholarship, Ministry of Social Justice and Empowerment",
         "url": "https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi: Annual Report 2025-26 — PM YASASVI Post-Matric Scholarship, Ministry of Social Justice and Empowerment"
+        ]
       },
       {
+        "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-2",
         "title": "National Scholarship Portal — Delhi schemes, Academic Year 2026-27",
         "url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=76",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi: National Scholarship Portal — Delhi schemes, Academic Year 2026-27"
+        ]
       },
       {
+        "id": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-3",
         "title": "Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi — Services and Schemes",
         "url": "https://scstwelfare.delhi.gov.in/scstwelfare/services-schemes",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Government of India; implemented through State/UT procedures",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI Post-Matric Scholarship Scheme for OBC, EBC and DNT Students — Delhi: Department for the Welfare of SC/ST/OBC, Government of NCT of Delhi — Services and Schemes"
+        ]
       }
     ],
     "verification": {
@@ -393,7 +528,13 @@
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The NSP Delhi listing showed the 2026-27 application window open through 15 February 2027 when checked. The Ministry's 2025-26 Annual Report states the income ceiling and allowance range; confirm current Delhi-specific instructions before applying."
+    "statusNote": "The NSP Delhi listing showed the 2026-27 application window open through 15 February 2027 when checked. The Ministry's 2025-26 Annual Report states the income ceiling and allowance range; confirm current Delhi-specific instructions before applying.",
+    "officialApplicationUrlSourceId": "pm-yasasvi-post-matric-obc-ebc-dnt-delhi-source-1",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates"
+    ]
   },
   {
     "id": "pm-yasasvi-top-class-college-obc-ebc-dnt",
@@ -414,8 +555,14 @@
           "type": "income",
           "max": 250000,
           "inclusive": true,
-          "label": "Total annual family income from all sources is up to ₹2,50,000"
+          "label": "Total annual family income from all sources is up to ₹2,50,000",
+          "sourceIds": [
+            "pm-yasasvi-top-class-college-obc-ebc-dnt-source-1"
+          ]
         }
+      ],
+      "sourceIds": [
+        "pm-yasasvi-top-class-college-obc-ebc-dnt-source-1"
       ]
     },
     "eligibilitySummary": [
@@ -450,24 +597,44 @@
     "officialApplicationUrl": "https://scholarships.gov.in/",
     "sources": [
       {
+        "id": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-1",
         "title": "Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students — Guidelines (as amended from 2023-24)",
         "url": "https://www.socialjustice.gov.in/writereaddata/UploadFile/36951702274207.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students — Guidelines (as amended from 2023-24)"
+        ]
       },
       {
+        "id": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-2",
         "title": "Annual Report 2025-26 — PM YASASVI Top Class College Education",
         "url": "https://socialjustice.gov.in/writereaddata/UploadFile/71441776233188.pdf",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: Annual Report 2025-26 — PM YASASVI Top Class College Education"
+        ]
       },
       {
+        "id": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-3",
         "title": "Department of Social Justice and Empowerment — 2026-27 Top Class College institution/slot notice",
         "url": "https://socialjustice.gov.in/whats-new/1493",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: Department of Social Justice and Empowerment — 2026-27 Top Class College institution/slot notice"
+        ]
       },
       {
+        "id": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-4",
         "title": "National Scholarship Portal — All Scholarships, Academic Year 2026-27",
         "url": "https://scholarships.gov.in/All-Scholarships",
-        "checkedAt": "2026-12-12"
+        "publisher": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official source for PM YASASVI — Top Class College Education for OBC, EBC and DNT Students: National Scholarship Portal — All Scholarships, Academic Year 2026-27"
+        ]
       }
     ],
     "verification": {
@@ -475,6 +642,213 @@
       "lastCheckedAt": "2026-12-12"
     },
     "schemeStatus": "active",
-    "statusNote": "The Ministry published a 2026-27 institution/slot update in July 2026. The NSP listing showed the 2026-27 application window open through 31 December 2026 when checked."
+    "statusNote": "The Ministry published a 2026-27 institution/slot update in July 2026. The NSP listing showed the 2026-27 application window open through 31 December 2026 when checked.",
+    "officialApplicationUrlSourceId": "pm-yasasvi-top-class-college-obc-ebc-dnt-source-1",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates"
+    ]
+  },
+  {
+    "id": "pm-svanidhi",
+    "name": "PM Street Vendor's AtmaNirbhar Nidhi",
+    "department": "Ministry of Housing and Urban Affairs",
+    "category": "Self-employment",
+    "geographicalCoverage": "All India",
+    "description": "A micro-credit facility for eligible street vendors in notified States and Union Territories.",
+    "benefits": [
+      "First-tranche working-capital loan of INR 15,000",
+      "Second-tranche working-capital loan of INR 25,000",
+      "Third-tranche working-capital loan of INR 50,000"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "sourceIds": [
+        "pm-svanidhi-source-1"
+      ],
+      "conditions": [
+        {
+          "type": "occupation",
+          "values": [
+            "street vendor"
+          ],
+          "label": "Street-vendor status",
+          "sourceIds": [
+            "pm-svanidhi-source-1"
+          ]
+        },
+        {
+          "type": "state",
+          "states": [
+            "notified state or union territory"
+          ],
+          "label": "Notified geographical coverage",
+          "sourceIds": [
+            "pm-svanidhi-source-1"
+          ]
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Applicant must be a street vendor.",
+      "The State or Union Territory must have notified rules under the Street Vendors Act.",
+      "Survey coverage and lender approval require further checks."
+    ],
+    "manualChecks": [
+      "Confirm survey coverage and the vendor’s survey reference, where applicable.",
+      "Confirm the State or Union Territory has notified the scheme.",
+      "Confirm lender eligibility and application approval."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [],
+    "applicationSteps": [
+      "Check the official pre-application requirements and notified States or Union Territories.",
+      "Apply online through the official PM SVANidhi portal.",
+      "Check the digital approval status through the official portal."
+    ],
+    "officialApplicationUrl": "https://pmsvanidhi.mohua.gov.in/",
+    "officialApplicationUrlSourceId": "pm-svanidhi-source-1",
+    "sources": [
+      {
+        "id": "pm-svanidhi-source-1",
+        "title": "PM SVANidhi official portal",
+        "url": "https://pmsvanidhi.mohua.gov.in/",
+        "publisher": "Ministry of Housing and Urban Affairs",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Scheme purpose, notified geography, application routes and loan tranches"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The official portal showed the scheme live with application routes when checked.",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Complete required-document list",
+      "Current application-window dates"
+    ]
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma",
+    "department": "Ministry of Micro, Small and Medium Enterprises",
+    "category": "Artisans",
+    "geographicalCoverage": "All India",
+    "description": "A central sector scheme providing holistic support to eligible traditional artisans and craftspeople.",
+    "benefits": [
+      "PM Vishwakarma certificate and ID card",
+      "Skill upgradation and toolkit incentive of up to INR 15,000",
+      "Collateral-free enterprise development credit support"
+    ],
+    "eligibility": {
+      "type": "AND",
+      "label": "Automatable profile checks only",
+      "sourceIds": [
+        "pm-vishwakarma-source-1"
+      ],
+      "conditions": [
+        {
+          "type": "age",
+          "min": 18,
+          "label": "Beneficiary is at least 18 years old",
+          "sourceIds": [
+            "pm-vishwakarma-source-1"
+          ]
+        },
+        {
+          "type": "occupation",
+          "values": [
+            "carpenter",
+            "boat maker",
+            "armourer",
+            "blacksmith",
+            "hammer and tool kit maker",
+            "locksmith",
+            "goldsmith",
+            "potter",
+            "sculptor",
+            "cobbler",
+            "mason",
+            "basket maker",
+            "doll and toy maker",
+            "barber",
+            "garland maker",
+            "washerman",
+            "tailor",
+            "fishing net maker"
+          ],
+          "label": "Listed traditional trade",
+          "sourceIds": [
+            "pm-vishwakarma-source-1"
+          ]
+        }
+      ]
+    },
+    "eligibilitySummary": [
+      "Beneficiary must be at least 18 years old.",
+      "Beneficiary must be engaged in one of the 18 listed traditional trades.",
+      "Government-service, past-loan and one-member-per-family exclusions require checks."
+    ],
+    "manualChecks": [
+      "Confirm the beneficiary is engaged in one of the 18 listed trades on the registration date.",
+      "Confirm neither the beneficiary nor family members are in government service.",
+      "Confirm no similar credit-based government loan was availed in the past five years.",
+      "Confirm only one member of the family is registered."
+    ],
+    "evaluationMode": "manual_review_required",
+    "requiredDocuments": [
+      "Aadhaar",
+      "Mobile number",
+      "Bank account details",
+      "Ration card or Aadhaar cards of all family members when no ration card is available"
+    ],
+    "applicationSteps": [
+      "Register on the official PM Vishwakarma portal.",
+      "Use a Common Service Centre if handholding is needed.",
+      "Complete GP/ULB, district committee and screening committee verification."
+    ],
+    "officialApplicationUrl": "https://pmvishwakarma.gov.in/",
+    "officialApplicationUrlSourceId": "pm-vishwakarma-source-1",
+    "sources": [
+      {
+        "id": "pm-vishwakarma-source-1",
+        "title": "PM Vishwakarma official FAQ",
+        "url": "https://pmvishwakarma.gov.in/Home/FAQ",
+        "publisher": "Ministry of Micro, Small and Medium Enterprises",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Eligible trades, age, exclusions, documents and benefits"
+        ]
+      },
+      {
+        "id": "pm-vishwakarma-source-2",
+        "title": "PM Vishwakarma official registration procedure",
+        "url": "https://pmvishwakarma.gov.in/Home/HowToRegister",
+        "publisher": "Ministry of Micro, Small and Medium Enterprises",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official registration and verification procedure"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "statusNote": "The official portal showed current scheme information and registration routes when checked.",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates",
+      "Temporary route availability"
+    ]
   }
 ]
