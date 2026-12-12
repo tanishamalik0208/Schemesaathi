@@ -11,6 +11,17 @@ export interface Profile {
   confirmedFields?: string[];
 }
 
+export type ProfileField = 'age' | 'state' | 'occupation' | 'education' | 'annualIncome';
+export type ProfileFieldStatus = 'confirmed' | 'unconfirmed';
+export type ProfileStatusMap = Partial<Record<ProfileField, ProfileFieldStatus>>;
+
+export interface ProfileExtractionResult {
+  profile: Profile;
+  unconfirmed: ProfileField[];
+  missing: ProfileField[];
+  mode: 'mock';
+}
+
 export interface Scheme {
   id: string;
   name: string;
