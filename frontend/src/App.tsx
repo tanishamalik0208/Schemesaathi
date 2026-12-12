@@ -9,12 +9,26 @@ import { Navbar } from './components/Navbar';
 import { Brand } from './components/Brand';
 import { Mohar } from './components/MoharMascot';
 import { LoadingState } from './components/LoadingState';
+import { EligibilityResults } from './components/EligibilityResults';
 import { ProfileForm } from './components/ProfileForm';
+import { SchemeCard, schemeVerificationStatus, VerificationBadge } from './components/SchemeCard';
+import { SchemeDiscovery } from './components/SchemeDiscovery';
 import { SaathiNotes } from './components/SaathiNotes';
 import { useReveal } from './hooks/useReveal';
 import { api } from './services/api';
 import type { EligibilityResult, Scheme } from './types';
 
+function externalUrl(value: string | null | undefined) {
+  return value && /^https?:\/\//i.test(value) ? value : null;
+}
+
+function schemeSources(scheme: Scheme) {
+  const sources = [
+    ...(scheme.informationSources ?? []),
+    ...(scheme.verification?.sources ?? []).map(({ title, url }) => ({ title, url })),
+  ];
+  return [...new Map(sources.map((source) => [source.url, source] as const)).values()];
+}
 
 function Home() {
   const [featured, setFeatured] = useState<Scheme[]>([]);
@@ -53,7 +67,7 @@ function Home() {
       </section>
 
       <section className="content-section reveal" ref={featuredRef}>
-        <div className="section-heading"><div><span className="eyebrow">Explore</span><h2>Discover schemes</h2></div><Link to="/discover">View all <ChevronRight size={16} /></Link></div>
+        <div className="section-heading"><div><span className="eyebrow">Explore</span><h2>Discover schemes</h2></div><Link to="/schemes">View all <ChevronRight size={16} /></Link></div>
         <div className="scheme-grid">{featured.map((scheme) => <SchemeCard key={scheme.id} scheme={scheme} />)}</div>
       </section>
 
@@ -71,30 +85,6 @@ function Home() {
         </div>
       </section>
     </main>
-  );
-}
-
-function VerificationBadge({ status }: { status: Scheme['verification']['status'] }) {
-  const label = status === 'verified' ? 'Officially sourced' : status === 'demo' ? 'Illustrative demo' : 'Needs review';
-  return <span className={`badge ${status}`}>{status === 'verified' ? <Check size={13} /> : <CircleAlert size={13} />}{label}</span>;
-}
-
-function SchemeCard({ scheme, onCompare }: { scheme: Scheme; onCompare?: (id: string) => void }) {
-  const { savedIds, toggleSaved } = useApp();
-  const saved = savedIds.includes(scheme.id);
-  return (
-    <article className="scheme-card">
-      <div className="scheme-card-top"><span className="category-tag">{scheme.category}</span><VerificationBadge status={scheme.verification.status} /></div>
-      <h3>{scheme.name}</h3>
-      <p className="department">{scheme.department}</p>
-      <p>{scheme.description}</p>
-      <ul className="benefit-list">{scheme.benefits.slice(0, 2).map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-      <div className="card-actions">
-        <Link className="secondary-button" to={`/scheme/${scheme.id}`}>View details</Link>
-        <button className={saved ? 'icon-button saved' : 'icon-button'} onClick={() => toggleSaved(scheme.id)} aria-label={saved ? 'Remove saved scheme' : 'Save scheme'}><Bookmark fill={saved ? 'currentColor' : 'none'} /></button>
-        {onCompare && <button className="text-button" onClick={() => onCompare(scheme.id)}>Compare</button>}
-      </div>
-    </article>
   );
 }
 
@@ -214,13 +204,13 @@ function Discover() {
         <section className="content-section">
           <div className="section-heading"><div><span className="eyebrow">Stamp Slam</span><h2>Your indicative results</h2></div></div>
           <div className="result-grid">
-            {results.map((item) => <div className="result-card" key={item.schemeId}><div className={`stamp ${item.result.stamp}`}>{item.result.overall === 'MATCH' ? 'Potential match' : item.result.overall === 'UNKNOWN' ? 'More information' : 'No match'}</div><h3>{item.name}</h3><p><strong>{item.result.statusLabel}</strong></p>{item.result.missingFields.length > 0 && <small>Missing: {item.result.missingFields.join(', ')}</small>}<Link className="text-button" to={`/scheme/${item.schemeId}`}>See explanation</Link></div>)}
+            {results.map((item) => <div className="result-card" key={item.schemeId}><EligibilityResults result={item.result} title={item.name} /><Link className="text-button" to={`/scheme/${item.schemeId}`}>View scheme details</Link></div>)}
           </div>
         </section>
       )}
 
       <section className="content-section">
-        <div className="section-heading"><div><span className="eyebrow">Scheme discovery</span><h2>Browse support</h2></div></div>
+        <div className="section-heading"><div><span className="eyebrow">Scheme discovery</span><h2>Browse support</h2></div><Link to="/schemes">Open full directory <ChevronRight size={16} /></Link></div>
         <div className="filters">
           <label className="search-box"><Search size={18} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search schemes" /></label>
           <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Category">{categories.map((item) => <option key={item}>{item}</option>)}</select>
@@ -239,49 +229,77 @@ function SchemeDetails() {
   const [scheme, setScheme] = useState<Scheme | null>(null);
   const [result, setResult] = useState<EligibilityResult | null>(null);
   const [error, setError] = useState('');
+  const [evaluating, setEvaluating] = useState(false);
   useEffect(() => {
-    if (id) api.scheme(id).then(setScheme).catch((e) => setError(e.message));
+    if (!id) return;
+    const controller = new AbortController();
+    api.scheme(id, controller.signal).then(setScheme).catch((cause: unknown) => {
+      if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : 'Could not load scheme details.');
+    });
+    return () => controller.abort();
   }, [id]);
   async function evaluate() {
     if (!id) return;
+    setEvaluating(true);
+    setError('');
     try {
       const data = await api.evaluate(profile, id);
       if (!Array.isArray(data)) setResult(data.result);
-    } catch (e) { setError((e as Error).message); }
+      else throw new Error('The eligibility service returned an unexpected result.');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not evaluate eligibility.');
+    } finally { setEvaluating(false); }
   }
-  if (error) return <main className="page"><div className="error-banner">{error}</div></main>;
+  if (error && !scheme) return <main className="page"><div className="error-banner" role="alert">{error}</div><Link className="back-link" to="/schemes">Back to scheme discovery</Link></main>;
   if (!scheme) return <main className="page"><LoadingState label="Loading scheme" /></main>;
   const saved = savedIds.includes(scheme.id);
+  const benefits = scheme.benefits ?? [];
+  const eligibility = scheme.eligibilitySummary ?? [];
+  const documents = scheme.documents ?? [];
+  const applicationProcess = scheme.applicationProcess ?? [];
+  const sources = schemeSources(scheme);
+  const applicationUrl = externalUrl(scheme.applicationUrl);
+  const lastCheckedAt = scheme.verification?.lastCheckedAt ?? scheme.lastCheckedAt;
+  const verificationStatus = schemeVerificationStatus(scheme);
   return (
     <main className="page details-page">
-      <Link className="back-link" to="/discover">← Back to discovery</Link>
+      <Link className="back-link" to="/schemes">← Back to discovery</Link>
       <article className="details-header">
-        <div><div className="scheme-card-top"><span className="category-tag">{scheme.category}</span><VerificationBadge status={scheme.verification.status} /></div><h1>{scheme.name}</h1><p className="department">{scheme.department}</p></div>
+        <div><div className="scheme-card-top"><span className="category-tag">{scheme.category || 'Category unavailable'}</span><VerificationBadge scheme={scheme} /></div><h1>{scheme.name}</h1><p className="department">{scheme.department || 'Department information not available'}</p></div>
         <button className={saved ? 'secondary-button saved' : 'secondary-button'} onClick={() => toggleSaved(scheme.id)}><Bookmark fill={saved ? 'currentColor' : 'none'} />{saved ? 'Saved to Jhola' : 'Save scheme'}</button>
       </article>
       <div className="details-grid">
         <div className="details-main">
-          <section><h2>Overview</h2><p>{scheme.description}</p></section>
-          <section><h2>Benefits</h2><ul className="check-list">{scheme.benefits.map((item) => <li key={item}><Check />{item}</li>)}</ul></section>
-          <section><h2>Eligibility requirements</h2><ul className="check-list">{scheme.eligibilitySummary.map((item) => <li key={item}><CircleAlert />{item}</li>)}</ul></section>
-          <section><h2>Required documents</h2><ul className="check-list">{scheme.documents.map((item) => <li key={item}><Check />{item}</li>)}</ul></section>
-          <section><h2>Application process</h2><ol>{scheme.applicationProcess.map((item) => <li key={item}>{item}</li>)}</ol></section>
+          <section><h2>Scheme overview</h2><p>{scheme.description || 'Information not available.'}</p><h3>Department</h3><p>{scheme.department || 'Information not available.'}</p></section>
+          <section><h2>Benefits</h2>{benefits.length > 0 ? <ul className="check-list">{benefits.map((item, index) => <li key={`${item}-${index}`}><Check aria-hidden="true" />{item}</li>)}</ul> : <p>Information not available.</p>}</section>
+          <section><h2>Eligibility requirements</h2>{eligibility.length > 0 ? <ul className="check-list">{eligibility.map((item, index) => <li key={`${item}-${index}`}><CircleAlert aria-hidden="true" />{item}</li>)}</ul> : <p>Information not available.</p>}</section>
+          <section><h2>Required documents</h2>{documents.length > 0 ? <ul className="check-list">{documents.map((item, index) => <li key={`${item}-${index}`}><Check aria-hidden="true" />{item}</li>)}</ul> : <p>Information not available.</p>}</section>
+          <section><h2>Application instructions</h2>{applicationProcess.length > 0 ? <ol>{applicationProcess.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ol> : <p>Information not available.</p>}</section>
+          <section><h2>Official application link</h2>{applicationUrl ? <a href={applicationUrl} target="_blank" rel="noopener noreferrer">{applicationUrl}</a> : <p>Information not available.</p>}</section>
+          <section><h2>Source reliability</h2><VerificationBadge scheme={scheme} />{verificationStatus === 'demo' && <p className="demo-note">Illustrative sample data — not a verified government scheme record.</p>}<ul className="source-list">{sources.length > 0 ? sources.map((source, index) => {
+            const sourceUrl = externalUrl(source.url);
+            return <li key={`${source.url}-${index}`}>{sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{source.title}</a> : source.title}</li>;
+          }) : <li>Source information not available.</li>}</ul></section>
+          <section>
+            <h2>Last verification date</h2>
+            <p>{verificationStatus === 'verified' && lastCheckedAt ? lastCheckedAt : 'Information not available.'}</p>
+            {verificationStatus !== 'verified' && lastCheckedAt && <p>Last recorded check: {lastCheckedAt}</p>}
+          </section>
         </div>
         <aside className="details-aside">
           <h2>Check this scheme</h2>
           <p>Use your current profile or complete it in Discovery.</p>
-          <button className="primary-button full" onClick={evaluate}>Evaluate eligibility</button>
-          {result && <div className={`eligibility-result ${result.overall.toLowerCase()}`}><div className={`stamp ${result.stamp}`}>{result.overall === 'MATCH' ? 'Potential match' : result.overall === 'UNKNOWN' ? 'More information' : 'No match'}</div><h3>{result.statusLabel}</h3><ul>{result.conditions.map((item, index) => <li key={index}><strong>{item.status}</strong> — {item.label}<br /><small>{item.explanation}</small></li>)}</ul></div>}
-          {scheme.applicationUrl ? <a className="secondary-button full" href={scheme.applicationUrl} target="_blank" rel="noreferrer">Official application / information</a> : <p className="review-note">No application URL recorded. Confirm through the official department source below.</p>}
+          {verificationStatus === 'demo'
+            ? <p className="review-note">Eligibility assessment is unavailable for illustrative demo records.</p>
+            : <>
+              <button className="primary-button full" onClick={evaluate} disabled={evaluating}>{evaluating ? 'Checking…' : 'Evaluate eligibility'}</button>
+              {error && <p className="error-banner" role="alert">{error}</p>}
+              {result && <EligibilityResults result={result} />}
+            </>}
+          <Link className="secondary-button full" to="/discover">Review profile</Link>
         </aside>
       </div>
-      <section className="source-section">
-        <h2>Sources and verification</h2>
-        <p>Last checked: {scheme.lastCheckedAt}</p>
-        <VerificationBadge status={scheme.verification.status} />
-        <ul>{scheme.informationSources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul>
-        <p className="disclaimer">{scheme.disclaimer}</p>
-      </section>
+      <p className="disclaimer">{scheme.disclaimer || 'SchemeSaathi provides informational guidance only. Confirm details with the relevant authority.'}</p>
     </main>
   );
 }
@@ -308,17 +326,21 @@ function ComparePage() {
       <div className="page-heading"><div><span className="eyebrow">Side by side</span><h1>Compare schemes</h1></div></div>
       {ids.length < 2 ? <div className="empty-state"><h2>Select at least two schemes</h2><Link className="primary-button" to="/discover">Choose schemes</Link></div> : (
         <div className="comparison" style={{ gridTemplateColumns: `repeat(${schemes.length}, minmax(220px, 1fr))` }}>
-          {schemes.map((scheme) => (
-            <article key={scheme.id}>
-              <header><VerificationBadge status={scheme.verification.status} /><h2>{scheme.name}</h2></header>
-              <section><h3>Benefits</h3>{scheme.benefits.map((item) => <p key={item}>• {item}</p>)}</section>
-              <section><h3>Eligibility</h3>{scheme.eligibilitySummary.map((item) => <p key={item}>• {item}</p>)}</section>
-              <section><h3>Documents</h3>{scheme.documents.map((item) => <p key={item}>• {item}</p>)}</section>
-              <section><h3>Application process</h3>{scheme.applicationProcess.map((item) => <p key={item}>• {item}</p>)}</section>
-              <section><h3>Official source</h3>{scheme.informationSources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}</a>)}</section>
+          {schemes.map((scheme) => {
+            const sources = schemeSources(scheme);
+            return <article key={scheme.id}>
+              <header><VerificationBadge scheme={scheme} /><h2>{scheme.name}</h2></header>
+              <section><h3>Benefits</h3>{(scheme.benefits ?? []).length > 0 ? (scheme.benefits ?? []).map((item) => <p key={item}>• {item}</p>) : <p>Information not available.</p>}</section>
+              <section><h3>Eligibility</h3>{(scheme.eligibilitySummary ?? []).length > 0 ? (scheme.eligibilitySummary ?? []).map((item) => <p key={item}>• {item}</p>) : <p>Information not available.</p>}</section>
+              <section><h3>Documents</h3>{(scheme.documents ?? []).length > 0 ? (scheme.documents ?? []).map((item) => <p key={item}>• {item}</p>) : <p>Information not available.</p>}</section>
+              <section><h3>Application process</h3>{(scheme.applicationProcess ?? []).length > 0 ? (scheme.applicationProcess ?? []).map((item) => <p key={item}>• {item}</p>) : <p>Information not available.</p>}</section>
+              <section><h3>Official source</h3>{sources.length > 0 ? sources.map((source) => {
+                const sourceUrl = externalUrl(source.url);
+                return sourceUrl ? <a key={source.url} href={sourceUrl} target="_blank" rel="noopener noreferrer">{source.title}</a> : <p key={source.url}>{source.title}</p>;
+              }) : <p>Information not available.</p>}</section>
               <button className="text-button" onClick={() => setIds((items) => items.filter((item) => item !== scheme.id))}><X size={14} /> Remove</button>
             </article>
-          ))}
+          })}
         </div>
       )}
     </main>
@@ -332,7 +354,8 @@ function Footer() {
       <nav aria-label="Footer navigation">
         <strong>Navigate</strong>
         <Link to="/">Home</Link>
-        <Link to="/discover">Discover Schemes</Link>
+        <Link to="/schemes">Discover Schemes</Link>
+        <Link to="/discover">Saathi Chat</Link>
         <Link to="/saved">Saved Schemes</Link>
       </nav>
       <div><strong>Privacy</strong><p>Saved profiles and scheme lists are stored in this browser. Clear them through the app at any time.</p></div>
@@ -355,6 +378,7 @@ function AppRoutes() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/discover" element={<Discover />} />
+          <Route path="/schemes" element={<SchemeDiscovery />} />
           <Route path="/scheme/:id" element={<SchemeDetails />} />
           <Route path="/saved" element={<SavedSchemes />} />
           <Route path="/compare" element={<ComparePage />} />

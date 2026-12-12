@@ -1,5 +1,28 @@
 import type { EligibilityResult, Profile, ProfileExtractionResult, ProfileField, Scheme } from '../types';
 
+export type SchemeFilters = {
+  search?: string;
+  category?: string;
+  state?: string;
+  status?: 'verified' | 'needs_review' | 'demo';
+};
+
+type SchemeEligibilityResponse = {
+  schemeId: string;
+  result: EligibilityResult;
+};
+
+type EligibilityListItem = SchemeEligibilityResponse & {
+  name: string;
+  verification: string;
+};
+
+/*
+ * Current backend integration contract:
+ * GET /api/schemes accepts search, category, location, and status query parameters;
+ * GET /api/schemes/:id returns one scheme; POST /api/eligibility/evaluate accepts
+ * { profile, schemeId? } and returns one result or a list. Backend MATCH means UI PASS.
+ */
 /*
  * Profile extraction integration contract:
  * POST text -> { profile: Profile, unconfirmed: ProfileField[], missing: ProfileField[], mode: 'mock' }
@@ -55,27 +78,149 @@ async function extractProfile(text: string): Promise<ProfileExtractionResult> {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+function isScheme(value: unknown): value is Scheme {
+  if (!isRecord(value) || typeof value.id !== 'string' || typeof value.name !== 'string' ||
+    typeof value.department !== 'string' || typeof value.category !== 'string' ||
+    typeof value.description !== 'string') return false;
+  const arrays = ['benefits', 'eligibilitySummary', 'documents', 'applicationProcess'] as const;
+  if (arrays.some((key) => value[key] !== undefined && !isStringArray(value[key]))) return false;
+  if (value.applicationUrl !== undefined && value.applicationUrl !== null && typeof value.applicationUrl !== 'string') return false;
+  if (value.informationSources !== undefined && (!Array.isArray(value.informationSources) ||
+    !value.informationSources.every((source) => isRecord(source) && typeof source.title === 'string' && typeof source.url === 'string'))) return false;
+  if (value.verification !== undefined) {
+    if (!isRecord(value.verification)) return false;
+    const status = value.verification.status;
+    if (status !== undefined && !['verified', 'needs_review', 'demo'].includes(String(status))) return false;
+    if (value.verification.sources !== undefined && (!Array.isArray(value.verification.sources) ||
+      !value.verification.sources.every((source) => isRecord(source) && typeof source.title === 'string' && typeof source.url === 'string'))) return false;
+  }
+  return true;
+}
+
+function isSchemeArray(value: unknown): value is Scheme[] {
+  return Array.isArray(value) && value.every(isScheme);
+}
+
+function mapEligibilityResult(value: unknown): EligibilityResult {
+  if (!isRecord(value) || !['MATCH', 'PASS', 'FAIL', 'UNKNOWN'].includes(String(value.overall)) ||
+    typeof value.statusLabel !== 'string' || !Array.isArray(value.conditions) ||
+    !isStringArray(value.missingFields) || !isStringArray(value.nearMisses) ||
+    !['potential-match', 'more-information', 'no-match'].includes(String(value.stamp))) {
+    throw new Error('The eligibility service returned an invalid response.');
+  }
+
+  const mapCondition = (condition: unknown): EligibilityResult['conditions'][number] => {
+    if (!isRecord(condition) || typeof condition.label !== 'string' ||
+      !['PASS', 'FAIL', 'UNKNOWN'].includes(String(condition.status)) ||
+      typeof condition.explanation !== 'string' ||
+      (condition.missingField !== undefined && typeof condition.missingField !== 'string') ||
+      (condition.children !== undefined && !Array.isArray(condition.children))) {
+      throw new Error('The eligibility service returned an invalid condition.');
+    }
+    return {
+      label: condition.label,
+      status: condition.status as EligibilityResult['conditions'][number]['status'],
+      explanation: condition.explanation,
+      ...(typeof condition.missingField === 'string' ? { missingField: condition.missingField } : {}),
+      ...(Array.isArray(condition.children) ? { children: condition.children.map(mapCondition) } : {}),
+    };
+  };
+
+  return {
+    overall: value.overall === 'MATCH' ? 'PASS' : value.overall as EligibilityResult['overall'],
+    statusLabel: value.statusLabel,
+    stamp: value.stamp as EligibilityResult['stamp'],
+    conditions: value.conditions.map(mapCondition),
+    missingFields: value.missingFields,
+    nearMisses: value.nearMisses,
+  };
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...init?.headers },
+    signal: init?.signal,
   });
-  const body = await response.json();
-  if (!response.ok) throw new Error(body?.error?.message ?? 'Could not complete the request.');
+  const body: unknown = await response.json();
+  if (!response.ok) {
+    const message = isRecord(body) && isRecord(body.error) && typeof body.error.message === 'string'
+      ? body.error.message
+      : 'Could not complete the request.';
+    throw new Error(message);
+  }
+  if (!isRecord(body) || !('data' in body)) throw new Error('The service returned an invalid response.');
   return body.data as T;
 }
 
-export const api = {
-  schemes: (params = '') => request<Scheme[]>(`/api/schemes${params}`),
-  scheme: (id: string) => request<Scheme>(`/api/schemes/${id}`),
-  categories: () => request<string[]>('/api/schemes/categories'),
-  extract: extractProfile,
-  evaluate: (profile: Profile, schemeId?: string) => request<{ schemeId: string; result: EligibilityResult } | Array<{ schemeId: string; name: string; verification: string; result: EligibilityResult }>>('/api/eligibility/evaluate', {
+function schemeQuery(filters: SchemeFilters = {}) {
+  const params = new URLSearchParams();
+  if (filters.search?.trim()) params.set('search', filters.search.trim());
+  if (filters.category && filters.category !== 'All') params.set('category', filters.category);
+  if (filters.state?.trim()) params.set('location', filters.state.trim());
+  if (filters.status) params.set('status', filters.status);
+  return params.size ? `?${params}` : '';
+}
+
+async function listSchemes(filters: SchemeFilters = {}, signal?: AbortSignal): Promise<Scheme[]> {
+  const data = await request<unknown>(`/api/schemes${schemeQuery(filters)}`, { signal });
+  if (!isSchemeArray(data)) throw new Error('The scheme service returned an invalid listing.');
+  return data;
+}
+
+async function getScheme(id: string, signal?: AbortSignal): Promise<Scheme> {
+  const data = await request<unknown>(`/api/schemes/${encodeURIComponent(id)}`, { signal });
+  if (!isScheme(data)) throw new Error('The scheme service returned invalid details.');
+  return data;
+}
+
+async function getEligibility(profile: Profile, schemeId?: string): Promise<SchemeEligibilityResponse | EligibilityListItem[]> {
+  const data = await request<unknown>('/api/eligibility/evaluate', {
     method: 'POST',
     body: JSON.stringify({ profile, schemeId }),
+  });
+  if (Array.isArray(data)) {
+    return data.map((item) => {
+      if (!isRecord(item) || typeof item.schemeId !== 'string' ||
+        typeof item.name !== 'string' || typeof item.verification !== 'string') {
+        throw new Error('The eligibility service returned an invalid listing.');
+      }
+      return { schemeId: item.schemeId, name: item.name, verification: item.verification, result: mapEligibilityResult(item.result) };
+    });
+  }
+  if (!isRecord(data) || typeof data.schemeId !== 'string') {
+    throw new Error('The eligibility service returned an invalid result.');
+  }
+  return { schemeId: data.schemeId, result: mapEligibilityResult(data.result) };
+}
+
+export const api = {
+  schemes: (params = '') => request<unknown>(`/api/schemes${params}`).then((data) => {
+    if (!isSchemeArray(data)) throw new Error('The scheme service returned an invalid listing.');
+    return data;
   }),
-  compare: (ids: string[]) => request<Scheme[]>('/api/schemes/compare', {
-    method: 'POST',
-    body: JSON.stringify({ ids }),
-  }),
+  listSchemes,
+  searchSchemes: (query: string, signal?: AbortSignal) => listSchemes({ search: query }, signal),
+  filterSchemes: (filters: SchemeFilters, signal?: AbortSignal) => listSchemes(filters, signal),
+  scheme: getScheme,
+  categories: async () => {
+    const data = await request<unknown>('/api/schemes/categories');
+    if (!isStringArray(data)) throw new Error('The scheme service returned invalid categories.');
+    return data;
+  },
+  extract: extractProfile,
+  evaluate: getEligibility,
+  compare: async (ids: string[]) => {
+    const data = await request<unknown>('/api/schemes/compare', { method: 'POST', body: JSON.stringify({ ids }) });
+    if (!isSchemeArray(data)) throw new Error('The scheme service returned an invalid comparison.');
+    return data;
+  },
 };
