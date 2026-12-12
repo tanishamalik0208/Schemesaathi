@@ -1,5 +1,5 @@
 import { Router } from 'express';
+import { getHealth } from '../controllers/health.controller.js';
+
 export const healthRouter = Router();
-healthRouter.get('/health', (_req, res) => {
-  res.json({ success: true, data: { status: 'ok', ai: 'mock/rule-based fallback', database: 'local-json' } });
-});
+healthRouter.get('/health', getHealth);
