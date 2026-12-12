@@ -1,0 +1,833 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi",
+    "department": "Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare",
+    "category": "Farmers",
+    "description": "A central government income-support scheme for eligible landholding farmer families.",
+    "benefits": [
+      {
+        "id": "pm-kisan-income-support",
+        "title": "Periodic direct income support",
+        "description": "Income support is transferred to eligible registered farmers through the PM-KISAN programme.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["pm-kisan-portal"]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "pm-kisan-farmer",
+        "field": "occupation",
+        "operator": "in",
+        "value": ["farmer", "cultivator"],
+        "explanation": "The programme is for registered farmers or cultivators.",
+        "sourceIds": ["pm-kisan-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-kisan-landholding",
+        "field": "landholding",
+        "operator": "exists",
+        "value": true,
+        "explanation": "The programme concerns landholding farmer families, subject to official exclusion rules.",
+        "sourceIds": ["pm-kisan-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-kisan-geography",
+        "field": "state",
+        "operator": "in",
+        "value": ["All India"],
+        "explanation": "The scheme is administered as a central government programme across India.",
+        "sourceIds": ["pm-kisan-portal"],
+        "mandatory": true
+      }
+    ],
+    "requiredDocuments": [
+      {
+        "id": "pm-kisan-ekyc",
+        "name": "eKYC",
+        "required": true,
+        "notes": "The official portal states that eKYC is mandatory for registered farmers.",
+        "sourceIds": ["pm-kisan-portal"]
+      },
+      {
+        "id": "pm-kisan-land-record",
+        "name": "Land ownership records",
+        "required": null,
+        "notes": "The portal confirms landholding-related checks but does not provide a complete document list.",
+        "sourceIds": ["pm-kisan-portal"]
+      }
+    ],
+    "applicationSteps": [
+      {
+        "id": "pm-kisan-check-status",
+        "step": "Check eligibility and beneficiary status",
+        "details": "Use the official Know Your Status route on the PM-KISAN portal.",
+        "sourceIds": ["pm-kisan-portal"]
+      },
+      {
+        "id": "pm-kisan-ekyc",
+        "step": "Complete mandatory eKYC",
+        "details": "Use an official portal, mobile-app, CSC, or authorised-user route.",
+        "sourceIds": ["pm-kisan-portal"]
+      }
+    ],
+    "officialApplicationUrl": "https://pmkisan.gov.in/",
+    "officialApplicationUrlSourceId": "pm-kisan-portal",
+    "sources": [
+      {
+        "id": "pm-kisan-portal",
+        "title": "PM-KISAN official portal",
+        "url": "https://pmkisan.gov.in/",
+        "publisher": "Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Scheme name and responsible department",
+          "Registered-farmer programme and eKYC requirement",
+          "Current official portal and beneficiary information"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "unknown",
+    "unknownFields": [
+      "Benefit amount",
+      "Complete eligibility exclusions",
+      "Current application-window dates"
+    ]
+  },
+  {
+    "id": "pm-ujjwala",
+    "name": "Pradhan Mantri Ujjwala Yojana",
+    "department": "Ministry of Petroleum and Natural Gas",
+    "category": "Women",
+    "description": "A government LPG connection programme for eligible adult women from poor households.",
+    "benefits": [
+      {
+        "id": "pmuy-cash-assistance-14kg",
+        "title": "Cash assistance for a 14.2 kg connection",
+        "description": "The official portal lists cash assistance of INR 2050 for a 14.2 kg connection.",
+        "amount": 2050,
+        "currency": "INR",
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-cash-assistance-5kg",
+        "title": "Cash assistance for a 5 kg connection",
+        "description": "The official portal lists cash assistance of INR 1300 for a 5 kg connection.",
+        "amount": 1300,
+        "currency": "INR",
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-free-refill-stove",
+        "title": "First refill and stove",
+        "description": "The official portal states that PMUY beneficiaries receive the first LPG refill and stove free of cost.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["pmuy-portal"]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "pmuy-woman",
+        "field": "gender",
+        "operator": "equals",
+        "value": "female",
+        "explanation": "The applicant must be a woman.",
+        "sourceIds": ["pmuy-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pmuy-age",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "value": 18,
+        "explanation": "The applicant must have attained 18 years of age.",
+        "sourceIds": ["pmuy-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pmuy-no-household-lpg",
+        "field": "household_lpg_connection",
+        "operator": "equals",
+        "value": false,
+        "explanation": "No other LPG connection from an oil marketing company may exist in the same household.",
+        "sourceIds": ["pmuy-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pmuy-poor-household",
+        "field": "poor_household_declaration",
+        "operator": "exists",
+        "value": true,
+        "explanation": "The adult woman must belong to a poor household based on the prescribed deprivation declaration.",
+        "sourceIds": ["pmuy-portal"],
+        "mandatory": true
+      }
+    ],
+    "requiredDocuments": [
+      {
+        "id": "pmuy-kyc",
+        "name": "KYC application form",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-aadhaar",
+        "name": "Aadhaar copy of applicant",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-ration-card",
+        "name": "Ration card or State Government family-composition document",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-bank",
+        "name": "Bank account details",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-deprivation",
+        "name": "Deprivation declaration",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pmuy-portal"]
+      }
+    ],
+    "applicationSteps": [
+      {
+        "id": "pmuy-distributor",
+        "step": "Locate an authorised LPG distributor",
+        "details": "Use the distributor links listed on the official PMUY portal.",
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-apply",
+        "step": "Submit the application through an official oil-marketing-company route",
+        "details": "The portal lists official Indane, Bharat Gas, and HP Gas application links.",
+        "sourceIds": ["pmuy-portal"]
+      },
+      {
+        "id": "pmuy-kyc",
+        "step": "Complete KYC and submit required declarations",
+        "details": "Submit the official KYC form and prescribed supporting documents.",
+        "sourceIds": ["pmuy-portal"]
+      }
+    ],
+    "officialApplicationUrl": "https://pmuy.gov.in/index.aspx",
+    "officialApplicationUrlSourceId": "pmuy-portal",
+    "sources": [
+      {
+        "id": "pmuy-portal",
+        "title": "PMUY official portal",
+        "url": "https://pmuy.gov.in/index.aspx",
+        "publisher": "Ministry of Petroleum and Natural Gas",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Eligibility criteria",
+          "Required documents",
+          "Benefit amounts and free refill/stove provision",
+          "Official application links"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates",
+      "Whether a specific application route is temporarily unavailable"
+    ]
+  },
+  {
+    "id": "national-scholarship-portal",
+    "name": "National Scholarship Portal",
+    "department": "Department of Higher Education, Ministry of Education",
+    "category": "Education",
+    "description": "A government portal for one-time registration and applications to participating scholarship schemes.",
+    "benefits": [
+      {
+        "id": "nsp-one-portal",
+        "title": "Single scholarship application portal",
+        "description": "The portal supports student one-time registration and scholarship applications.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["nsp-portal"]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "nsp-student",
+        "field": "occupation",
+        "operator": "in",
+        "value": ["student"],
+        "explanation": "The portal is designed for students applying to participating scholarship schemes.",
+        "sourceIds": ["nsp-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "nsp-geography",
+        "field": "state",
+        "operator": "in",
+        "value": ["All India"],
+        "explanation": "The National Scholarship Portal is a national portal for participating schemes.",
+        "sourceIds": ["nsp-portal"],
+        "mandatory": true
+      }
+    ],
+    "requiredDocuments": [
+      {
+        "id": "nsp-aadhaar",
+        "name": "Aadhaar or Aadhaar Enrollment ID",
+        "required": true,
+        "notes": "The portal states that OTR can be generated using Aadhaar or an Aadhaar Enrollment ID.",
+        "sourceIds": ["nsp-portal"]
+      },
+      {
+        "id": "nsp-otr",
+        "name": "One Time Registration number",
+        "required": true,
+        "notes": "OTR is required to apply on the portal.",
+        "sourceIds": ["nsp-portal"]
+      }
+    ],
+    "applicationSteps": [
+      {
+        "id": "nsp-otr",
+        "step": "Generate a One Time Registration number",
+        "details": "Use the official OTR application route and Aadhaar or Aadhaar Enrollment ID.",
+        "sourceIds": ["nsp-portal"]
+      },
+      {
+        "id": "nsp-apply",
+        "step": "Select and apply to a participating scholarship",
+        "details": "Read the selected scheme's official eligibility criteria and submit the application on NSP.",
+        "sourceIds": ["nsp-portal"]
+      }
+    ],
+    "officialApplicationUrl": "https://scholarships.gov.in/",
+    "officialApplicationUrlSourceId": "nsp-portal",
+    "sources": [
+      {
+        "id": "nsp-portal",
+        "title": "National Scholarship Portal",
+        "url": "https://scholarships.gov.in/",
+        "publisher": "Department of Higher Education, Ministry of Education",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Portal purpose and student-facing services",
+          "One Time Registration requirement",
+          "Current application-window announcement"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Individual scholarship eligibility",
+      "Individual scholarship income ceilings",
+      "Individual scholarship age limits"
+    ]
+  },
+  {
+    "id": "pm-svanidhi",
+    "name": "PM Street Vendor's AtmaNirbhar Nidhi",
+    "department": "Ministry of Housing and Urban Affairs",
+    "category": "Self-employment",
+    "description": "A micro-credit facility for eligible street vendors in notified States and Union Territories.",
+    "benefits": [
+      {
+        "id": "pm-svanidhi-first-loan",
+        "title": "First-tranche working-capital loan",
+        "description": "The official portal lists a first-tranche application for INR 15,000.",
+        "amount": 15000,
+        "currency": "INR",
+        "sourceIds": ["pm-svanidhi-portal"]
+      },
+      {
+        "id": "pm-svanidhi-second-loan",
+        "title": "Second-tranche working-capital loan",
+        "description": "The official portal lists a second-tranche application for INR 25,000.",
+        "amount": 25000,
+        "currency": "INR",
+        "sourceIds": ["pm-svanidhi-portal"]
+      },
+      {
+        "id": "pm-svanidhi-third-loan",
+        "title": "Third-tranche working-capital loan",
+        "description": "The official portal lists a third-tranche application for INR 50,000.",
+        "amount": 50000,
+        "currency": "INR",
+        "sourceIds": ["pm-svanidhi-portal"]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "pm-svanidhi-vendor",
+        "field": "occupation",
+        "operator": "in",
+        "value": ["street vendor"],
+        "explanation": "The scheme is for street vendors.",
+        "sourceIds": ["pm-svanidhi-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-svanidhi-geography",
+        "field": "state",
+        "operator": "in",
+        "value": ["notified state or union territory"],
+        "explanation": "The portal states that the scheme is available only in States and Union Territories that have notified rules under the Street Vendors Act.",
+        "sourceIds": ["pm-svanidhi-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-svanidhi-survey",
+        "field": "survey_status",
+        "operator": "exists",
+        "value": true,
+        "explanation": "The portal provides a route to check whether a vendor was covered in a municipal survey.",
+        "sourceIds": ["pm-svanidhi-portal"],
+        "mandatory": true
+      }
+    ],
+    "requiredDocuments": [],
+    "applicationSteps": [
+      {
+        "id": "pm-svanidhi-check",
+        "step": "Check scheme eligibility",
+        "details": "Review the official pre-application requirements and notified States or Union Territories.",
+        "sourceIds": ["pm-svanidhi-portal"]
+      },
+      {
+        "id": "pm-svanidhi-online",
+        "step": "Apply online",
+        "details": "Use the official portal's Loan of Recourse cum Loan or loan application route.",
+        "sourceIds": ["pm-svanidhi-portal"]
+      },
+      {
+        "id": "pm-svanidhi-approval",
+        "step": "Check digital approval status",
+        "details": "Use the official portal to check the application and eligibility status.",
+        "sourceIds": ["pm-svanidhi-portal"]
+      }
+    ],
+    "officialApplicationUrl": "https://pmsvanidhi.mohua.gov.in/",
+    "officialApplicationUrlSourceId": "pm-svanidhi-portal",
+    "sources": [
+      {
+        "id": "pm-svanidhi-portal",
+        "title": "PM SVANidhi official portal",
+        "url": "https://pmsvanidhi.mohua.gov.in/",
+        "publisher": "Ministry of Housing and Urban Affairs",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Scheme name and responsible ministry",
+          "Street-vendor eligibility and notified geography",
+          "Loan application routes and tranches",
+          "Current portal availability"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "open",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Complete required-document list",
+      "Current application-window dates"
+    ]
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma",
+    "department": "Ministry of Micro, Small and Medium Enterprises",
+    "category": "Artisans",
+    "description": "A central sector scheme providing holistic support to eligible traditional artisans and craftspeople.",
+    "benefits": [
+      {
+        "id": "pm-vishwakarma-recognition",
+        "title": "Recognition and identity",
+        "description": "Eligible beneficiaries receive a PM Vishwakarma certificate and ID card.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-toolkit",
+        "title": "Toolkit incentive",
+        "description": "The official FAQ lists a toolkit incentive of up to INR 15,000.",
+        "amount": 15000,
+        "currency": "INR",
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-credit",
+        "title": "Collateral-free enterprise development loan",
+        "description": "The official FAQ lists an initial loan of up to INR 100,000 and a second tranche of up to INR 200,000.",
+        "amount": 100000,
+        "currency": "INR",
+        "sourceIds": ["pm-vishwakarma-faq"]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "pm-vishwakarma-trade",
+        "field": "occupation",
+        "operator": "in",
+        "value": ["carpenter", "boat maker", "armourer", "blacksmith", "hammer and tool kit maker", "locksmith", "goldsmith", "potter", "sculptor", "cobbler", "mason", "basket maker", "doll and toy maker", "barber", "garland maker", "washerman", "tailor", "fishing net maker"],
+        "explanation": "The applicant must be engaged in one of the 18 traditional trades listed in the official guidelines.",
+        "sourceIds": ["pm-vishwakarma-faq"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-vishwakarma-age",
+        "field": "age",
+        "operator": "greater_than_or_equal",
+        "value": 18,
+        "explanation": "The beneficiary must be at least 18 years old on the date of registration.",
+        "sourceIds": ["pm-vishwakarma-faq"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-vishwakarma-government-service",
+        "field": "government_employee",
+        "operator": "equals",
+        "value": false,
+        "explanation": "A person in government service is not eligible.",
+        "sourceIds": ["pm-vishwakarma-faq"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-vishwakarma-past-loan",
+        "field": "past_similar_credit_loan",
+        "operator": "equals",
+        "value": false,
+        "explanation": "The applicant must not have availed similar credit-based central or State government loans in the past five years.",
+        "sourceIds": ["pm-vishwakarma-faq"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-vishwakarma-family-registration",
+        "field": "family_member_registered",
+        "operator": "equals",
+        "value": false,
+        "explanation": "Benefits are restricted to one member of a family.",
+        "sourceIds": ["pm-vishwakarma-faq"],
+        "mandatory": true
+      }
+    ],
+    "requiredDocuments": [
+      {
+        "id": "pm-vishwakarma-aadhaar",
+        "name": "Aadhaar",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-mobile",
+        "name": "Mobile number",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-bank",
+        "name": "Bank details",
+        "required": true,
+        "notes": null,
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-ration",
+        "name": "Ration card",
+        "required": true,
+        "notes": "If a ration card is unavailable, Aadhaar cards of all family members may be required.",
+        "sourceIds": ["pm-vishwakarma-faq"]
+      }
+    ],
+    "applicationSteps": [
+      {
+        "id": "pm-vishwakarma-register",
+        "step": "Register on the official portal",
+        "details": "An eligible artisan or craftsperson can register through the official PM Vishwakarma portal.",
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-csc",
+        "step": "Use a Common Service Centre if needed",
+        "details": "The official FAQ lists CSCs, MSME-DFOs, and District Industry Centres for assistance.",
+        "sourceIds": ["pm-vishwakarma-faq"]
+      },
+      {
+        "id": "pm-vishwakarma-verification",
+        "step": "Complete official verification",
+        "details": "The registration process includes verification by GP/ULB, district committee, and screening committee routes.",
+        "sourceIds": ["pm-vishwakarma-registration"]
+      }
+    ],
+    "officialApplicationUrl": "https://pmvishwakarma.gov.in/",
+    "officialApplicationUrlSourceId": "pm-vishwakarma-faq",
+    "sources": [
+      {
+        "id": "pm-vishwakarma-faq",
+        "title": "PM Vishwakarma official FAQ",
+        "url": "https://pmvishwakarma.gov.in/Home/FAQ",
+        "publisher": "Ministry of Micro, Small and Medium Enterprises",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Scheme purpose and 18 eligible trades",
+          "Age, government-service and past-loan exclusions",
+          "Documents and benefits"
+        ]
+      },
+      {
+        "id": "pm-vishwakarma-registration",
+        "title": "PM Vishwakarma official registration procedure",
+        "url": "https://pmvishwakarma.gov.in/Home/HowToRegister",
+        "publisher": "Ministry of Micro, Small and Medium Enterprises",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Official application and verification procedure"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Current application-window dates",
+      "Whether an application route is temporarily unavailable"
+    ]
+  },
+  {
+    "id": "pm-mudra",
+    "name": "Pradhan Mantri MUDRA Yojana",
+    "department": "Department of Financial Services, Ministry of Finance",
+    "category": "Self-employment",
+    "description": "A credit-support framework for eligible non-corporate small and micro-enterprises through participating lenders.",
+    "benefits": [
+      {
+        "id": "pm-mudra-credit",
+        "title": "MUDRA credit through participating lenders",
+        "description": "The programme provides a framework for micro-credit through eligible lending institutions.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["pm-mudra-portal"]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "pm-mudra-enterprise",
+        "field": "occupation",
+        "operator": "in",
+        "value": ["non-corporate small enterprise", "micro enterprise"],
+        "explanation": "The programme is intended for non-corporate small and micro-enterprises.",
+        "sourceIds": ["pm-mudra-portal"],
+        "mandatory": true
+      },
+      {
+        "id": "pm-mudra-geography",
+        "field": "state",
+        "operator": "in",
+        "value": ["All India"],
+        "explanation": "MUDRA is a national programme administered through participating lenders.",
+        "sourceIds": ["pm-mudra-portal"],
+        "mandatory": true
+      }
+    ],
+    "requiredDocuments": [],
+    "applicationSteps": [
+      {
+        "id": "pm-mudra-lender",
+        "step": "Approach a participating lending institution",
+        "details": "Review the official MUDRA programme information and contact an eligible bank or lender.",
+        "sourceIds": ["pm-mudra-portal"]
+      },
+      {
+        "id": "pm-mudra-submit",
+        "step": "Submit the lender's application and documents",
+        "details": "Loan sanction, terms and required documents are decided by the participating lender.",
+        "sourceIds": ["pm-mudra-portal"]
+      }
+    ],
+    "officialApplicationUrl": "https://www.mudra.org.in/",
+    "officialApplicationUrlSourceId": "pm-mudra-portal",
+    "sources": [
+      {
+        "id": "pm-mudra-portal",
+        "title": "MUDRA official portal",
+        "url": "https://www.mudra.org.in/",
+        "publisher": "Micro Units Development & Refinance Agency Ltd.",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Scheme name and responsible agency",
+          "Micro-enterprise credit framework",
+          "Official portal availability"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Complete eligibility conditions",
+      "Current loan limits",
+      "Required-document list",
+      "Application-window dates"
+    ]
+  },
+  {
+    "id": "digilocker",
+    "name": "DigiLocker",
+    "department": "Ministry of Electronics and Information Technology",
+    "category": "Citizen Services",
+    "description": "A government digital-document platform for accessing, sharing, and verifying government-issued documents.",
+    "benefits": [
+      {
+        "id": "digilocker-documents",
+        "title": "Access and verify digital documents",
+        "description": "The official portal provides access, sharing, and verification for government-issued documents and certificates.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["digilocker-portal"]
+      }
+    ],
+    "eligibility": [],
+    "requiredDocuments": [],
+    "applicationSteps": [
+      {
+        "id": "digilocker-signup",
+        "step": "Open the official DigiLocker portal",
+        "details": "Use the official portal to register and access supported document services.",
+        "sourceIds": ["digilocker-portal"]
+      },
+      {
+        "id": "digilocker-link",
+        "step": "Link supported documents",
+        "details": "Use the official platform to access or share supported government-issued documents.",
+        "sourceIds": ["digilocker-portal"]
+      }
+    ],
+    "officialApplicationUrl": "https://www.digilocker.gov.in/",
+    "officialApplicationUrlSourceId": "digilocker-portal",
+    "sources": [
+      {
+        "id": "digilocker-portal",
+        "title": "DigiLocker official portal",
+        "url": "https://www.digilocker.gov.in/",
+        "publisher": "Ministry of Electronics and Information Technology",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "Platform purpose",
+          "Government-issued document access and verification",
+          "Official portal availability"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "not_applicable",
+    "applicationAvailability": "available",
+    "unknownFields": [
+      "Registration eligibility",
+      "Required identity details",
+      "Complete document list"
+    ]
+  },
+  {
+    "id": "pmjay",
+    "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
+    "department": "National Health Authority",
+    "category": "Health",
+    "description": "Ayushman Bharat PM-JAY is a health assurance initiative implemented by the National Health Authority.",
+    "benefits": [
+      {
+        "id": "pmjay-health-assurance",
+        "title": "PM-JAY health assurance service",
+        "description": "The official National Health Authority portal identifies PM-JAY as an Ayushman Bharat health service.",
+        "amount": null,
+        "currency": null,
+        "sourceIds": ["nha-pmjay"]
+      }
+    ],
+    "eligibility": [],
+    "requiredDocuments": [],
+    "applicationSteps": [
+      {
+        "id": "pmjay-check",
+        "step": "Check beneficiary eligibility",
+        "details": "Use the official National Health Authority or PM-JAY portal to check beneficiary status.",
+        "sourceIds": ["nha-pmjay"]
+      }
+    ],
+    "officialApplicationUrl": "https://nha.gov.in/",
+    "officialApplicationUrlSourceId": "nha-pmjay",
+    "sources": [
+      {
+        "id": "nha-pmjay",
+        "title": "National Health Authority official portal",
+        "url": "https://nha.gov.in/",
+        "publisher": "National Health Authority",
+        "checkedAt": "2026-12-12",
+        "supportedClaims": [
+          "NHA responsibility for Ayushman Bharat PM-JAY",
+          "Official PM-JAY portal and service availability"
+        ]
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    "schemeStatus": "active",
+    "applicationWindow": "unknown",
+    "applicationAvailability": "unknown",
+    "unknownFields": [
+      "Beneficiary eligibility criteria",
+      "Income ceiling",
+      "Age restrictions",
+      "Required-document list",
+      "Current application-window dates"
+    ]
+  }
+]
