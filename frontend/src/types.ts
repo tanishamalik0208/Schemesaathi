@@ -28,20 +28,20 @@ export interface Scheme {
   department: string;
   category: string;
   description: string;
-  benefits: string[];
-  eligibilitySummary: string[];
-  documents: string[];
-  applicationProcess: string[];
-  applicationUrl: string | null;
-  informationSources: { title: string; url: string }[];
-  verification: {
-    status: 'verified' | 'needs_review' | 'demo';
-    lastCheckedAt: string;
-    sources: { title: string; url: string; checkedAt: string }[];
+  benefits?: string[];
+  eligibilitySummary?: string[];
+  documents?: string[];
+  applicationProcess?: string[];
+  applicationUrl?: string | null;
+  informationSources?: { title: string; url: string }[];
+  verification?: {
+    status?: 'verified' | 'needs_review' | 'demo';
+    lastCheckedAt?: string;
+    sources?: { title: string; url: string; checkedAt?: string }[];
   };
-  status: 'Active' | 'Limited / review';
-  lastCheckedAt: string;
-  disclaimer: string;
+  status?: 'Active' | 'Limited / review';
+  lastCheckedAt?: string;
+  disclaimer?: string;
 }
 
 export interface EligibilityItem {
@@ -53,7 +53,7 @@ export interface EligibilityItem {
 }
 
 export interface EligibilityResult {
-  overall: 'MATCH' | 'UNKNOWN' | 'FAIL';
+  overall: 'PASS' | 'UNKNOWN' | 'FAIL';
   statusLabel: string;
   stamp: 'potential-match' | 'more-information' | 'no-match';
   conditions: EligibilityItem[];

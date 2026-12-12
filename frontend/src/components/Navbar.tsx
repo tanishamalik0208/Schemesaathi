@@ -38,7 +38,8 @@ export function Navbar() {
         </button>
         <nav id="primary-navigation" className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
-          <NavLink to="/discover" onClick={() => setOpen(false)}>Discover Schemes</NavLink>
+          <NavLink to="/schemes" onClick={() => setOpen(false)}>Discover Schemes</NavLink>
+          <NavLink to="/discover" onClick={() => setOpen(false)}>Saathi Chat</NavLink>
           <NavLink to="/saved" onClick={() => setOpen(false)}>Saved Schemes</NavLink>
           <label className="language-select">
             <Languages size={15} aria-hidden="true" />
