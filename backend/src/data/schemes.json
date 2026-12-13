@@ -18,12 +18,12 @@
       { "title": "Official PM-KISAN portal", "url": "https://pmkisan.gov.in/" },
       { "title": "Department of Agriculture & Farmers Welfare", "url": "https://agricoop.gov.in/" }
     ],
-    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "Official PM-KISAN portal", "url": "https://pmkisan.gov.in/", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Eligibility is decided by the relevant authority. This platform provides indicative information only."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current requirements with the cited authority."
   },
   {
     "id": "pmjay",
@@ -43,12 +43,12 @@
       { "title": "Official PM-JAY website", "url": "https://pmjay.gov.in/" },
       { "title": "National Health Authority", "url": "https://nha.gov.in/" }
     ],
-    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "Official PM-JAY website", "url": "https://pmjay.gov.in/", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Beneficiary approval and hospital eligibility are determined by authorised authorities."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current requirements with the cited authority."
   },
   {
     "id": "pmuy",
@@ -69,12 +69,12 @@
       { "title": "Official PMUY portal", "url": "https://pmuy.gov.in/" },
       { "title": "Ministry of Petroleum and Natural Gas", "url": "https://petroleum.nic.in/" }
     ],
-    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "Official PMUY portal", "url": "https://pmuy.gov.in/", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Specific household eligibility and benefit availability are determined under current official rules."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current requirements with the cited authority."
   },
   {
     "id": "nsp",
@@ -95,12 +95,12 @@
       { "title": "National Scholarship Portal", "url": "https://scholarships.gov.in/" },
       { "title": "Department of Higher Education", "url": "https://education.gov.in/" }
     ],
-    "verification": { "status": "verified", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "National Scholarship Portal", "url": "https://scholarships.gov.in/", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Individual scholarships have separate eligibility rules and deadlines."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current requirements with the cited authority."
   },
   {
     "id": "digilocker",
@@ -119,12 +119,12 @@
     "informationSources": [
       { "title": "Official DigiLocker portal", "url": "https://www.digilocker.gov.in/" }
     ],
-    "verification": { "status": "verified", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "Official DigiLocker portal", "url": "https://www.digilocker.gov.in/", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Document acceptance depends on the organisation requesting the document."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current requirements with the cited authority."
   },
   {
     "id": "mudra",
@@ -145,12 +145,12 @@
       { "title": "Official MUDRA website", "url": "https://www.mudra.org.in/" },
       { "title": "Department of Financial Services", "url": "https://financialservices.gov.in/" }
     ],
-    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "Official MUDRA website", "url": "https://www.mudra.org.in/", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Loan sanction and terms are decided by participating lenders."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current requirements with the cited authority."
   },
   {
     "id": "one-stop-centre",
@@ -169,12 +169,12 @@
     "informationSources": [
       { "title": "Ministry of Women and Child Development", "url": "https://wcd.gov.in/schemes/one-stop-centre-scheme-1" }
     ],
-    "verification": { "status": "needs_review", "lastCheckedAt": "2026-12-10", "sources": [
+    "verification": { "status": "demo", "lastCheckedAt": "2026-12-10", "sources": [
       { "title": "Official One Stop Centre scheme page", "url": "https://wcd.gov.in/schemes/one-stop-centre-scheme-1", "checkedAt": "2026-12-10" }
     ]},
     "status": "Active",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "For immediate danger, contact local emergency services. This is not an emergency response service."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. For immediate danger, contact local emergency services; this is not an emergency response service."
   },
   {
     "id": "delhi-ladli",
@@ -198,6 +198,6 @@
     ]},
     "status": "Limited / review",
     "lastCheckedAt": "2026-12-10",
-    "disclaimer": "Illustrative record; current eligibility and application procedures must be confirmed with the Delhi department."
+    "disclaimer": "Illustrative demo data; details have not been independently verified and are not official guidance. Confirm current eligibility and application procedures with the Delhi department."
   }
 ]

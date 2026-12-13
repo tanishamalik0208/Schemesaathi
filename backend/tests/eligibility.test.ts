@@ -39,4 +39,15 @@ describe('eligibility engine', () => {
     expect(normaliseState('New Delhi')).toBe('delhi');
     expect(normaliseState('NCT of Delhi')).toBe('delhi');
   });
+
+  it('treats All India as wildcard coverage and preserves state-specific matching', () => {
+    const allIndia: Condition = { type: 'state', states: ['All India'], label: 'National coverage' };
+    const delhiOnly: Condition = { type: 'state', states: ['Delhi'], label: 'Delhi coverage' };
+
+    expect(evaluateCondition(allIndia, { state: 'Delhi' }).status).toBe('PASS');
+    expect(evaluateCondition(allIndia, { state: 'Punjab' }).status).toBe('PASS');
+    expect(evaluateCondition(delhiOnly, { state: 'Delhi' }).status).toBe('PASS');
+    expect(evaluateCondition(delhiOnly, { state: 'Punjab' }).status).toBe('FAIL');
+    expect(evaluateCondition(allIndia, {}).status).toBe('UNKNOWN');
+  });
 });
