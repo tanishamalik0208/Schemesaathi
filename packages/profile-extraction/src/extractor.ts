@@ -79,7 +79,16 @@ const uncertaintyPattern =
 const sensitiveIdentifierPattern =
   /\b(?:\d[ -]?){11}\d\b|[A-Z]{5}\d{4}[A-Z]\b|\b\d{9,18}\b/iu;
 
-function isAmbiguous(text: string): boolean {
+function splitClauses(text: string): string[] {
+  return text
+    .split(
+      /(?:[;,，;。！？\n]|(?<![A-Z])[.!?](?=\s|$)|(?:\s+(?:[Aa][Nn][Dd]|[Bb][Uu][Tt]|[Ww][Hh][Ee][Rr][Ee][Aa][Ss]|[Oo][Rr])\s+)|(?:\s+(?:और|लेकिन)\s+))/u,
+    )
+    .map((clause) => clause.trim())
+    .filter(Boolean);
+}
+
+function isAmbiguousClause(text: string): boolean {
   return uncertaintyPattern.test(text.toLowerCase());
 }
 
@@ -102,80 +111,125 @@ function setField<T>(
 }
 
 function extractAge(text: string): { value: number | null; ambiguous: boolean } {
-  const matches = [
-    ...text.matchAll(/\b(?:i am|i'm|meri age|meri umar|age|umr)\s*(?:is\s*)?(?:approximately|around|roughly|about)?\s*(\d{1,3})\b/giu),
-    ...text.matchAll(/\b(\d{1,3})\s*(?:years?\s*old|saal|سال)\b/giu),
-    ...text.matchAll(/(?:उम्र|आयु)\s*(\d{1,3})\s*(?:साल)?/gu),
-    ...text.matchAll(/(?:मैं|main)\s*(\d{1,3})\s*(?:साल|saal)/gu),
-  ];
-  const values = matches
-    .map((match) => Number(match[1]))
-    .filter((value) => validateAge(value).length === 0);
+  const values: number[] = [];
+  let ambiguous = false;
+  for (const clause of splitClauses(text)) {
+    const matches = [
+      ...clause.matchAll(/\b(?:i am|i'm|meri age|meri umar|age|umr)\s*(?:is\s*)?(?:approximately|around|roughly|about)?\s*(\d{1,3})\b/giu),
+      ...clause.matchAll(/\b(\d{1,3})\s*(?:years?\s*old|saal|سال)\b/giu),
+      ...clause.matchAll(/(?:उम्र|आयु)\s*(\d{1,3})\s*(?:साल)?/gu),
+      ...clause.matchAll(/(?:मैं|main)\s*(\d{1,3})\s*(?:साल|saal)/gu),
+    ];
+    const clauseValues = matches
+      .map((match) => Number(match[1]))
+      .filter((value) => validateAge(value).length === 0);
+    values.push(...clauseValues);
+    if (clauseValues.length > 0) ambiguous ||= isAmbiguousClause(clause);
+  }
   if (values.length === 0) return { value: null, ambiguous: false };
   const unique = [...new Set(values)];
-  const ambiguous = isAmbiguous(text) || unique.length > 1;
-  return { value: unique[0], ambiguous };
+  return { value: unique[0], ambiguous: ambiguous || unique.length > 1 };
 }
 
 function extractState(text: string): { value: string | null; ambiguous: boolean } {
-  const normalized = text.toLowerCase();
   const values: string[] = [];
-  for (const [pattern, canonical] of stateAliases) {
-    if (pattern.test(normalized)) {
-      values.push(canonical);
+  let ambiguous = false;
+  for (const clause of splitClauses(text)) {
+    const normalized = clause.toLowerCase();
+    let matchedClause = false;
+    for (const [pattern, canonical] of stateAliases) {
+      if (pattern.test(normalized)) {
+        values.push(canonical);
+        matchedClause = true;
+      }
     }
+    if (matchedClause) ambiguous ||= isAmbiguousClause(clause);
   }
   if (values.length === 0) return { value: null, ambiguous: false };
   return {
     value: values[0],
-    ambiguous: isAmbiguous(text) || new Set(values).size > 1,
+    ambiguous: ambiguous || new Set(values).size > 1,
   };
 }
 
 function extractOccupation(text: string): { value: string | null; ambiguous: boolean } {
-  const normalized = text.toLowerCase();
   const values: string[] = [];
-  for (const [pattern, canonical] of occupationAliases) {
-    if (pattern.test(normalized) && SUPPORTED_OCCUPATIONS.includes(canonical as typeof SUPPORTED_OCCUPATIONS[number])) {
-      values.push(canonical);
+  let ambiguous = false;
+  for (const clause of splitClauses(text)) {
+    const normalized = clause.toLowerCase();
+    let matchedClause = false;
+    for (const [pattern, canonical] of occupationAliases) {
+      if (pattern.test(normalized) && SUPPORTED_OCCUPATIONS.includes(canonical as typeof SUPPORTED_OCCUPATIONS[number])) {
+        values.push(canonical);
+        matchedClause = true;
+      }
     }
+    if (matchedClause) ambiguous ||= isAmbiguousClause(clause);
   }
   if (values.length === 0) return { value: null, ambiguous: false };
   return {
     value: values[0],
-    ambiguous: isAmbiguous(text) || new Set(values).size > 1,
+    ambiguous: ambiguous || new Set(values).size > 1,
   };
 }
 
 function extractEducation(text: string): { value: string | null; ambiguous: boolean } {
-  const normalized = text.toLowerCase();
   const patterns: Array<[RegExp, string]> = [
     [/\bbtech\b|बीटेक/u, 'BTech'],
     [/\b(?:bca|bsc|bachelor|graduate|graduation|ba)\b|स्नातक/u, 'Graduate'],
     [/\b(?:diploma|polytechnic)\b|डिप्लोमा/u, 'Diploma'],
   ];
-  for (const [pattern, canonical] of patterns) {
-    if (pattern.test(normalized)) return { value: canonical, ambiguous: isAmbiguous(text) };
+  const values: string[] = [];
+  let ambiguous = false;
+  for (const clause of splitClauses(text)) {
+    const normalized = clause.toLowerCase();
+    let matchedClause = false;
+    for (const [pattern, canonical] of patterns) {
+      if (pattern.test(normalized)) {
+        values.push(canonical);
+        matchedClause = true;
+      }
+    }
+    if (matchedClause) ambiguous ||= isAmbiguousClause(clause);
   }
-  return { value: null, ambiguous: false };
+  if (values.length === 0) return { value: null, ambiguous: false };
+  return { value: values[0], ambiguous: ambiguous || new Set(values).size > 1 };
 }
 
 function extractGender(text: string): { value: string | null; ambiguous: boolean } {
-  const normalized = text.toLowerCase();
   const patterns: Array<[RegExp, string]> = [
     [/\b(?:i am|i'm|main)\s+(?:a\s+)?(?:male|man|boy)\b|मैं लड़का हूँ/u, 'male'],
     [/\b(?:i am|i'm|main)\s+(?:a\s+)?(?:female|woman|girl)\b|मैं लड़की हूँ/u, 'female'],
   ];
-  for (const [pattern, canonical] of patterns) {
-    if (pattern.test(normalized)) return { value: canonical, ambiguous: isAmbiguous(text) };
+  const values: string[] = [];
+  let ambiguous = false;
+  for (const clause of splitClauses(text)) {
+    const normalized = clause.toLowerCase();
+    let matchedClause = false;
+    for (const [pattern, canonical] of patterns) {
+      if (pattern.test(normalized)) {
+        values.push(canonical);
+        matchedClause = true;
+      }
+    }
+    if (matchedClause) ambiguous ||= isAmbiguousClause(clause);
   }
-  return { value: null, ambiguous: false };
+  if (values.length === 0) return { value: null, ambiguous: false };
+  return { value: values[0], ambiguous: ambiguous || new Set(values).size > 1 };
 }
 
 function extractCategory(text: string): { value: string | null; ambiguous: boolean } {
-  const match = text.match(/\b(?:category|caste)\s*(?:is|:)?\s*(general|obc|sc|st)\b/iu);
-  if (match) return { value: match[1].toLowerCase(), ambiguous: isAmbiguous(text) };
-  return { value: null, ambiguous: false };
+  const values: string[] = [];
+  let ambiguous = false;
+  for (const clause of splitClauses(text)) {
+    const match = clause.match(/\b(?:category|caste)\s*(?:is|:)?\s*(general|obc|sc|st)\b/iu);
+    if (match) {
+      values.push(match[1].toLowerCase());
+      ambiguous ||= isAmbiguousClause(clause);
+    }
+  }
+  if (values.length === 0) return { value: null, ambiguous: false };
+  return { value: values[0], ambiguous: ambiguous || new Set(values).size > 1 };
 }
 
 function parseIncomeNumber(text: string): {
@@ -186,13 +240,26 @@ function parseIncomeNumber(text: string): {
   const contextMatch = text.match(
     /(?:income|earning|earn|family|ghar|parivar|आय|कमाई)[^0-9]{0,40}(?:(₹|rs\.?|rupees?)\s*)?(\d+(?:\.\d+)?)\s*(lakh|lakhs|lac|lacs|thousand|hazaar|हज़ार|हजार|लाख|rupees?|₹)?/iu,
   );
+  const postNumberMatch = text.match(
+    /(\d+(?:\.\d+)?)\s*(lakh|lakhs|lac|lacs|thousand|hazaar|हज़ार|हजार|लाख|rupees?|₹)?[^0-9]{0,40}(?:kamaata|kamaati|kamata|kamati|कमाता|कमाती|income|earning|आय|कमाई)/iu,
+  );
   const directMatch = text.match(
     /^(?:(₹|rs\.?|rupees?)\s*)?(\d+(?:\.\d+)?)\s*(lakh|lakhs|lac|lacs|thousand|hazaar|हज़ार|हजार|लाख|rupees?|₹)?$/iu,
   );
-  const match = contextMatch ?? directMatch;
-  if (!match) return { value: null, ambiguous: false };
-  const rawValue = Number(match[2]);
-  const rawUnit = (match[3] ?? match[1])?.toLowerCase();
+  let rawValue: number;
+  let rawUnit: string | undefined;
+  if (contextMatch) {
+    rawValue = Number(contextMatch[2]);
+    rawUnit = (contextMatch[3] ?? contextMatch[1])?.toLowerCase();
+  } else if (postNumberMatch) {
+    rawValue = Number(postNumberMatch[1]);
+    rawUnit = postNumberMatch[2]?.toLowerCase();
+  } else if (directMatch) {
+    rawValue = Number(directMatch[2]);
+    rawUnit = (directMatch[3] ?? directMatch[1])?.toLowerCase();
+  } else {
+    return { value: null, ambiguous: false };
+  }
   let multiplier = 1;
   let unit: 'rupees' | 'thousand' | 'lakh' | undefined;
   if (rawUnit && /lakh|lac|लाख/u.test(rawUnit)) {
@@ -212,7 +279,7 @@ function parseIncomeNumber(text: string): {
   return {
     value: validateIncome(value).length === 0 ? value : null,
     unit,
-    ambiguous: isAmbiguous(text) || new Set(rawNumbers).size > 1,
+    ambiguous: isAmbiguousClause(text) || new Set(rawNumbers).size > 1,
   };
 }
 
@@ -234,56 +301,91 @@ function incomeEvidence(
   };
 }
 
-function extractIncome(text: string): {
-  annualFamilyIncome: ExtractedProfile['annualFamilyIncome'];
-  individualIncome: ExtractedProfile['individualIncome'];
-} {
-  const normalized = text.toLowerCase();
+interface IncomeCandidate {
+  value: number;
+  unit?: IncomeEvidence['unit'];
+  ambiguous: boolean;
+  incomeType: IncomeType;
+  period: IncomePeriod;
+}
+
+function extractIncomeClause(clause: string): IncomeCandidate | null {
+  const normalized = clause.toLowerCase();
   const familyPattern =
     /\b(?:family|household|ghar|ghar ki|mere ghar|mere parivar|parivar|परिवार)\b|परिवार/u;
   const individualPattern =
-    /\b(?:i earn|i make|my income|my earning|main kamaata|main kamaati|meri kamaai|मेरी कमाई)\b|मैं कम/u;
+    /\b(?:i earn|i make|my income|my earning)\b|(?:main|meri)\b.*(?:kamaata|kamaati|kamata|kamati|kamaai|kamai)\b|(?:मैं|main).*?(?:कमाता|कमाती|kamaata|kamaati|kamata|kamati)|मैं कम/u;
   const annualPattern =
-    /\b(?:annual|per year|yearly|saalana|salan|सालाना)\b|सालाना/u;
+    /\b(?:annual|per year|yearly|saalana|salan|prati saal|prati varsh)\b|(?:सालाना|प्रति वर्ष|वार्षिक)/u;
   const monthlyPattern =
-    /\b(?:monthly|per month|month|mahina|mahine|महीना|महीने)\b|महीना/u;
+    /\b(?:monthly|per month|month|mahina|mahine|prati mah|prati maah)\b|(?:महीना|महीने|प्रति माह|हर महीने)/u;
+
+  const parsed = parseIncomeNumber(clause);
+  if (parsed.value === null) return null;
 
   const family = familyPattern.test(normalized);
   const individual = individualPattern.test(normalized);
   const annual = annualPattern.test(normalized);
   const monthly = monthlyPattern.test(normalized);
-  const parsed = parseIncomeNumber(text);
+  let incomeType: IncomeType = 'unknown';
+  if (family && !individual) incomeType = 'family';
+  else if (individual && !family) incomeType = 'individual';
 
-  const annualFamilyIncome = missingIncome();
-  const individualIncome = missingIncome();
-  if (parsed.value === null) return { annualFamilyIncome, individualIncome };
+  let period: IncomePeriod = 'unknown';
+  if (annual && !monthly) period = 'annual';
+  else if (monthly && !annual) period = 'monthly';
 
-  if (family && annual) {
-    annualFamilyIncome.value = parsed.value;
-    annualFamilyIncome.status = parsed.ambiguous ? 'unconfirmed' : 'confirmed';
-    annualFamilyIncome.evidence = incomeEvidence('family', 'annual', parsed.unit, parsed.ambiguous);
-  } else if (family && !annual && !monthly) {
-    annualFamilyIncome.value = parsed.value;
-    annualFamilyIncome.status = 'unconfirmed';
-    annualFamilyIncome.evidence = incomeEvidence('family', 'unknown', parsed.unit, true);
-  } else if (individual && monthly) {
-    individualIncome.value = parsed.value;
-    individualIncome.status = parsed.ambiguous ? 'unconfirmed' : 'confirmed';
-    individualIncome.evidence = incomeEvidence('individual', 'monthly', parsed.unit, parsed.ambiguous);
-  } else if (individual && annual) {
-    individualIncome.value = parsed.value;
-    individualIncome.status = parsed.ambiguous ? 'unconfirmed' : 'confirmed';
-    individualIncome.evidence = incomeEvidence('individual', 'annual', parsed.unit, parsed.ambiguous);
-  } else if (individual && !annual && !monthly) {
-    individualIncome.value = parsed.value;
-    individualIncome.status = 'unconfirmed';
-    individualIncome.evidence = incomeEvidence('individual', 'unknown', parsed.unit, true);
-  } else if (!family && !individual) {
-    annualFamilyIncome.value = parsed.value;
-    annualFamilyIncome.status = 'unconfirmed';
-    annualFamilyIncome.evidence = incomeEvidence('unknown', 'unknown', parsed.unit, true);
-  }
-  return { annualFamilyIncome, individualIncome };
+  return {
+    value: parsed.value,
+    unit: parsed.unit,
+    ambiguous: parsed.ambiguous || incomeType === 'unknown' || period === 'unknown',
+    incomeType,
+    period,
+  };
+}
+
+function aggregateIncome(candidates: IncomeCandidate[]): ExtractedProfile['annualFamilyIncome'] {
+  const field = missingIncome();
+  if (candidates.length === 0) return field;
+
+  const values = new Set(candidates.map((candidate) => candidate.value));
+  const types = new Set(candidates.map((candidate) => candidate.incomeType));
+  const periods = new Set(candidates.map((candidate) => candidate.period));
+  const units = new Set(candidates.map((candidate) => candidate.unit));
+  const ambiguous =
+    candidates.some((candidate) => candidate.ambiguous)
+    || values.size > 1
+    || types.size > 1
+    || periods.size > 1
+    || units.size > 1;
+  const first = candidates[0];
+
+  field.value = first.value;
+  field.status = ambiguous ? 'unconfirmed' : 'confirmed';
+  field.evidence = incomeEvidence(
+    types.size === 1 ? first.incomeType : 'unknown',
+    periods.size === 1 ? first.period : 'unknown',
+    units.size === 1 ? first.unit : undefined,
+    ambiguous,
+  );
+  return field;
+}
+
+function extractIncome(text: string): {
+  annualFamilyIncome: ExtractedProfile['annualFamilyIncome'];
+  individualIncome: ExtractedProfile['individualIncome'];
+} {
+  const candidates = splitClauses(text)
+    .map(extractIncomeClause)
+    .filter((candidate): candidate is IncomeCandidate => candidate !== null);
+  return {
+    annualFamilyIncome: aggregateIncome(
+      candidates.filter((candidate) => candidate.incomeType !== 'individual'),
+    ),
+    individualIncome: aggregateIncome(
+      candidates.filter((candidate) => candidate.incomeType === 'individual'),
+    ),
+  };
 }
 
 function addFieldLists(profile: ExtractedProfile): {
@@ -295,6 +397,16 @@ function addFieldLists(profile: ExtractedProfile): {
     Object.keys(profile) as ProfileFieldName[]
   ).filter((field) => profile[field].status === 'unconfirmed');
   return { missingFields, unconfirmedFields };
+}
+
+export function mergeProfileField<T>(
+  manual: ProfileField<T>,
+  extracted: ProfileField<T>,
+): ProfileField<T> {
+  if (manual.status === 'confirmed') return manual;
+  if (extracted.status === 'confirmed') return extracted;
+  if (manual.status === 'missing') return extracted;
+  return manual;
 }
 
 export function extractProfile(input: unknown): ExtractionResponse {

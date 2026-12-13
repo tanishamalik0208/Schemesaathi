@@ -63,4 +63,55 @@ describe('English profile extraction', () => {
       evidence: { period: 'unknown', incomeType: 'unknown', unit: 'thousand' },
     });
   });
+
+  it.each([
+    ['200000 rupees', 200000, 'rupees'],
+    ['2 lakhs', 200000, 'lakh'],
+    ['2 lacs', 200000, 'lakh'],
+  ])('normalizes direct income variant %s', (input, value, unit) => {
+    const result = extractProfile(input);
+    expect(result.profile.annualFamilyIncome).toMatchObject({
+      value,
+      status: 'unconfirmed',
+      evidence: { period: 'unknown', incomeType: 'unknown', unit },
+    });
+  });
+
+  it.each([
+    ['2 lakh', 200000, 'lakh'],
+    ['2 lakhs', 200000, 'lakh'],
+    ['2 lac', 200000, 'lakh'],
+    ['2 lacs', 200000, 'lakh'],
+    ['2 lakh rupees', 200000, 'lakh'],
+    ['2 लाख', 200000, 'lakh'],
+    ['2 लाख रुपये', 200000, 'lakh'],
+    ['50 thousand', 50000, 'thousand'],
+    ['50 thousand rupees', 50000, 'thousand'],
+    ['50 हजार', 50000, 'thousand'],
+    ['50 हजार रुपये', 50000, 'thousand'],
+  ])('normalizes annual family income variation %s', (income, value, unit) => {
+    const result = extractProfile(`My annual family income is ${income}.`);
+    expect(result.profile.annualFamilyIncome).toMatchObject({
+      value,
+      status: 'confirmed',
+      evidence: { incomeType: 'family', period: 'annual', unit },
+    });
+  });
+
+  it.each([
+    ['Annual income 2 lakh', 200000, 'lakh'],
+    ['Annual income 2 लाख', 200000, 'lakh'],
+    ['Annual income 50 हजार रुपये', 50000, 'thousand'],
+  ])('normalizes explicit annual period without inventing income type: %s', (input, value, unit) => {
+    const result = extractProfile(input);
+    expect(result.profile.annualFamilyIncome).toMatchObject({
+      value,
+      status: 'unconfirmed',
+      evidence: {
+        incomeType: 'unknown',
+        period: 'annual',
+        unit,
+      },
+    });
+  });
 });

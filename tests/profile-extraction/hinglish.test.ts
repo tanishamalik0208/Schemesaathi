@@ -35,4 +35,38 @@ describe('Hinglish profile extraction', () => {
       status: 'unconfirmed',
     });
   });
+
+  it('normalizes lac and hazaar income units', () => {
+    const lac = extractProfile('Mere ghar ki annual income 2.5 lac hai.');
+    expect(lac.profile.annualFamilyIncome).toMatchObject({
+      value: 250000,
+      status: 'confirmed',
+      evidence: { incomeType: 'family', period: 'annual', unit: 'lakh' },
+    });
+
+    const hazaar = extractProfile('Mere ghar ki annual income 50 hazaar hai.');
+    expect(hazaar.profile.annualFamilyIncome).toMatchObject({
+      value: 50000,
+      status: 'confirmed',
+      evidence: { incomeType: 'family', period: 'annual', unit: 'thousand' },
+    });
+  });
+
+  it('extracts Roman Hindi individual monthly income', () => {
+    const result = extractProfile('Main 15000 per month kamaata hu.');
+    expect(result.profile.individualIncome).toMatchObject({
+      value: 15000,
+      status: 'confirmed',
+      evidence: { incomeType: 'individual', period: 'monthly', unit: undefined },
+    });
+  });
+
+  it('extracts Roman Hindi individual annual income', () => {
+    const result = extractProfile('Main 2 lakh per year kamaata hu.');
+    expect(result.profile.individualIncome).toMatchObject({
+      value: 200000,
+      status: 'confirmed',
+      evidence: { incomeType: 'individual', period: 'annual', unit: 'lakh' },
+    });
+  });
 });

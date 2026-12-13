@@ -1,4 +1,4 @@
-export { extractProfile } from './extractor.js';
+export { extractProfile, mergeProfileField } from './extractor.js';
 export { MockProfileExtractor, mockProfileExtractor } from './mockExtractor.js';
 export {
   SUPPORTED_OCCUPATIONS,

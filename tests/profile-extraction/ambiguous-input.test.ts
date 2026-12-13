@@ -31,4 +31,33 @@ describe('Ambiguous profile extraction', () => {
     expect(result.profile.occupation).toMatchObject({ value: 'student', status: 'unconfirmed' });
     expect(result.profile.age.status).toBe('missing');
   });
+
+  it('evaluates uncertainty per extracted field', () => {
+    const uncertainAge = extractProfile('Maybe I am 20. I live in Delhi.');
+    expect(uncertainAge.profile.age.status).toBe('unconfirmed');
+    expect(uncertainAge.profile.state.status).toBe('confirmed');
+
+    const uncertainState = extractProfile('I am 20. Maybe I live in Delhi.');
+    expect(uncertainState.profile.age.status).toBe('confirmed');
+    expect(uncertainState.profile.state.status).toBe('unconfirmed');
+
+    const commaSeparated = extractProfile('Maybe I am 20, I live in Delhi.');
+    expect(commaSeparated.profile.age.status).toBe('unconfirmed');
+    expect(commaSeparated.profile.state.status).toBe('confirmed');
+
+    const commaSeparatedReverse = extractProfile('I am 20, Maybe I live in Delhi.');
+    expect(commaSeparatedReverse.profile.age.status).toBe('confirmed');
+    expect(commaSeparatedReverse.profile.state.status).toBe('unconfirmed');
+  });
+
+  it('does not let uncertainty in one income field affect another', () => {
+    const result = extractProfile(
+      'Maybe I earn 15000 per month. My annual family income is 2 lakh.',
+    );
+    expect(result.profile.individualIncome.status).toBe('unconfirmed');
+    expect(result.profile.annualFamilyIncome).toMatchObject({
+      value: 200000,
+      status: 'confirmed',
+    });
+  });
 });

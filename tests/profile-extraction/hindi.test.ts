@@ -30,4 +30,36 @@ describe('Hindi profile extraction', () => {
       evidence: { incomeType: 'family', period: 'annual', unit: 'lakh' },
     });
   });
+
+  it('normalizes decimal lakh and thousand income values', () => {
+    const decimal = extractProfile('मेरे परिवार की सालाना आय 2.5 लाख रुपये है।');
+    expect(decimal.profile.annualFamilyIncome).toMatchObject({
+      value: 250000,
+      status: 'confirmed',
+      evidence: { incomeType: 'family', period: 'annual', unit: 'lakh' },
+    });
+
+    const thousand = extractProfile('मेरे परिवार की सालाना आय 50 हजार रुपये है।');
+    expect(thousand.profile.annualFamilyIncome).toMatchObject({
+      value: 50000,
+      status: 'confirmed',
+      evidence: { incomeType: 'family', period: 'annual', unit: 'thousand' },
+    });
+  });
+
+  it('normalizes the हज़ार spelling and Hindi individual monthly income', () => {
+    const hazaar = extractProfile('मेरे परिवार की सालाना आय 50 हज़ार रुपये है।');
+    expect(hazaar.profile.annualFamilyIncome).toMatchObject({
+      value: 50000,
+      status: 'confirmed',
+      evidence: { incomeType: 'family', period: 'annual', unit: 'thousand' },
+    });
+
+    const individual = extractProfile('मैं 15000 प्रति माह कमाता हूँ।');
+    expect(individual.profile.individualIncome).toMatchObject({
+      value: 15000,
+      status: 'confirmed',
+      evidence: { incomeType: 'individual', period: 'monthly', unit: undefined },
+    });
+  });
 });
