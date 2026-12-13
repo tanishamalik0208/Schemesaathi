@@ -1,5 +1,10 @@
 export type StatusLabel = 'PASS' | 'FAIL' | 'UNKNOWN';
 
+interface ConditionBase {
+  label: string;
+  sourceIds?: string[];
+}
+
 export interface Profile {
   age?: number;
   state?: string;
@@ -14,14 +19,24 @@ export interface Profile {
 }
 
 export type Condition =
-  | { type: 'age'; min?: number; max?: number; inclusive?: boolean; label: string }
-  | { type: 'income'; max?: number; min?: number; inclusive?: boolean; label: string }
-  | { type: 'state'; states: string[]; label: string }
-  | { type: 'occupation'; values: string[]; label: string }
-  | { type: 'education'; values: string[]; label: string }
-  | { type: 'boolean'; field: keyof Profile; value: boolean; label: string }
-  | { type: 'AND'; conditions: Condition[]; label: string }
-  | { type: 'OR'; conditions: Condition[]; label: string };
+  | ({ type: 'age'; min?: number; max?: number; inclusive?: boolean } & ConditionBase)
+  | ({ type: 'income'; max?: number; min?: number; inclusive?: boolean } & ConditionBase)
+  | ({ type: 'state'; states: string[] } & ConditionBase)
+  | ({ type: 'occupation'; values: string[] } & ConditionBase)
+  | ({ type: 'education'; values: string[] } & ConditionBase)
+  | ({ type: 'boolean'; field: keyof Profile; value: boolean } & ConditionBase)
+  | ({ type: 'AND'; conditions: Condition[] } & ConditionBase)
+  | ({ type: 'OR'; conditions: Condition[] } & ConditionBase)
+  | ({ type: 'unsupported'; reason: string } & ConditionBase);
+
+export interface SchemeSource {
+  id: string;
+  title: string;
+  url: string;
+  publisher: string;
+  checkedAt: string;
+  supportedClaims: string[];
+}
 
 export interface Scheme {
   id: string;
@@ -41,7 +56,16 @@ export interface Scheme {
     lastCheckedAt: string;
     sources: { title: string; url: string; checkedAt: string }[];
   };
-  status: 'Active' | 'Limited / review';
+  status: 'Active' | 'Limited / review' | 'Closed' | 'Unknown';
   lastCheckedAt: string;
   disclaimer: string;
+  geographicalCoverage?: 'Delhi' | 'All India';
+  manualChecks?: string[];
+  evaluationMode?: 'manual_review_required' | 'automated_supported';
+  schemeStatus?: 'active' | 'limited_or_review' | 'closed' | 'unknown';
+  statusNote?: string;
+  applicationWindow?: 'open' | 'closed' | 'not_applicable' | 'unknown';
+  applicationAvailability?: 'available' | 'unavailable' | 'unknown';
+  unknownFields?: string[];
+  sources?: SchemeSource[];
 }

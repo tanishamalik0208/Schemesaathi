@@ -1,9 +1,10 @@
-import schemesData from '../data/schemes.json' with { type: 'json' };
+import { schemes as sharedSchemes } from '@schemesaathi/scheme-data';
+import { adaptScheme } from '../adapters/schemeDataAdapter.js';
 import type { Condition, Scheme } from '../types/scheme.js';
 import type { SchemeFilters, SchemeRepository } from './schemeRepository.js';
 
 export class JsonSchemeRepository implements SchemeRepository {
-  constructor(private readonly schemes: readonly Scheme[] = schemesData as Scheme[]) {}
+  constructor(private readonly schemes: readonly Scheme[] = sharedSchemes.map(adaptScheme)) {}
 
   getAll(): readonly Scheme[] {
     return this.schemes;
