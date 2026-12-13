@@ -79,13 +79,29 @@ const uncertaintyPattern =
 const sensitiveIdentifierPattern =
   /\b(?:\d[ -]?){11}\d\b|[A-Z]{5}\d{4}[A-Z]\b|\b\d{9,18}\b/iu;
 
+const trailingUncertaintyPattern =
+  /^(?:maybe|perhaps|probably|might|uncertain|not sure|i think|approximately|around|roughly|guess|शायद|पता नहीं|लगभग)$/iu;
+
 function splitClauses(text: string): string[] {
-  return text
+  const clauses = text
     .split(
       /(?:[;,，;。！？\n]|(?<![A-Z])[.!?](?=\s|$)|(?:\s+(?:[Aa][Nn][Dd]|[Bb][Uu][Tt]|[Ww][Hh][Ee][Rr][Ee][Aa][Ss]|[Oo][Rr])\s+)|(?:\s+(?:और|लेकिन)\s+))/u,
     )
     .map((clause) => clause.trim())
     .filter(Boolean);
+
+  const scopedClauses: string[] = [];
+  for (const clause of clauses) {
+    if (
+      trailingUncertaintyPattern.test(clause)
+      && scopedClauses.length > 0
+    ) {
+      scopedClauses[scopedClauses.length - 1] += ` ${clause}`;
+    } else {
+      scopedClauses.push(clause);
+    }
+  }
+  return scopedClauses;
 }
 
 function isAmbiguousClause(text: string): boolean {

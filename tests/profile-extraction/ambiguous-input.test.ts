@@ -60,4 +60,33 @@ describe('Ambiguous profile extraction', () => {
       status: 'confirmed',
     });
   });
+
+  it('marks trailing uncertainty as unconfirmed for the relevant field', () => {
+    const familyIncome = extractProfile('My family income is 2 lakh, I think.');
+    expect(familyIncome.profile.annualFamilyIncome).toMatchObject({
+      value: 200000,
+      status: 'unconfirmed',
+    });
+
+    const state = extractProfile('I live in Delhi, maybe.');
+    expect(state.profile.state).toMatchObject({
+      value: 'Delhi',
+      status: 'unconfirmed',
+    });
+
+    const age = extractProfile('I am 20, perhaps.');
+    expect(age.profile.age).toMatchObject({
+      value: 20,
+      status: 'unconfirmed',
+    });
+  });
+
+  it('keeps trailing uncertainty scoped to the preceding field', () => {
+    const result = extractProfile('I am 20, perhaps. I live in Delhi.');
+    expect(result.profile.age.status).toBe('unconfirmed');
+    expect(result.profile.state).toMatchObject({
+      value: 'Delhi',
+      status: 'confirmed',
+    });
+  });
 });
