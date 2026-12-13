@@ -117,7 +117,19 @@ export function evaluateCondition(condition: Condition, profile: Profile): Condi
         explanation: pass ? 'The stated condition is satisfied.' : 'The stated condition is not satisfied.',
       };
     }
+    case 'unsupported':
+      return {
+        label: condition.label,
+        status: 'UNKNOWN',
+        explanation: condition.reason,
+      };
+    default:
+      return assertNever(condition);
   }
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unhandled scheme condition type: ${JSON.stringify(value)}`);
 }
 
 function unknown(label: string, missingField: string, explanation: string): ConditionResult {

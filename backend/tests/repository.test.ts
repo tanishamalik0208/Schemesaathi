@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { schemes as sharedSchemes } from '@schemesaathi/scheme-data';
-import { adaptScheme } from '../src/adapters/schemeDataAdapter.js';
+import type { Condition as SharedCondition, Scheme as SharedScheme } from '@schemesaathi/scheme-data';
+import { adaptCondition, adaptScheme } from '../src/adapters/schemeDataAdapter.js';
 import { JsonSchemeRepository } from '../src/repositories/jsonSchemeRepository.js';
 import type { Condition, Scheme } from '../src/types/scheme.js';
 
@@ -69,6 +70,21 @@ describe('JSON scheme repository state filtering', () => {
     expect(adapted.sources).toEqual(source.sources);
   });
 
+  it('maps unsupported runtime conditions to an UNKNOWN-safe condition', () => {
+    const unsupported = {
+      type: 'future-condition',
+      label: 'Future condition',
+      sourceIds: ['source-one'],
+    } as unknown as SharedCondition;
+
+    expect(adaptCondition(unsupported)).toEqual({
+      type: 'unsupported',
+      label: 'Future condition',
+      sourceIds: ['source-one'],
+      reason: 'This eligibility condition type (future-condition) is not supported by the current evaluation engine.',
+    });
+  });
+
   it.each([
     ['active', 'Active'],
     ['limited_or_review', 'Limited / review'],
@@ -81,6 +97,13 @@ describe('JSON scheme repository state filtering', () => {
 
     expect(adapted.schemeStatus).toBe(schemeStatus);
     expect(adapted.status).toBe(displayStatus);
+  });
+
+  it.each([undefined, 'unexpected'])('rejects missing or unexpected scheme statuses', (schemeStatus) => {
+    const source = structuredClone(sharedSchemes[0]) as unknown as Record<string, unknown>;
+    source.schemeStatus = schemeStatus;
+
+    expect(() => adaptScheme(source as unknown as SharedScheme)).toThrow();
   });
 
   it('requires all state conditions in AND groups while ignoring non-state conditions', () => {

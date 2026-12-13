@@ -26,7 +26,8 @@ export type Condition =
   | ({ type: 'education'; values: string[] } & ConditionBase)
   | ({ type: 'boolean'; field: keyof Profile; value: boolean } & ConditionBase)
   | ({ type: 'AND'; conditions: Condition[] } & ConditionBase)
-  | ({ type: 'OR'; conditions: Condition[] } & ConditionBase);
+  | ({ type: 'OR'; conditions: Condition[] } & ConditionBase)
+  | ({ type: 'unsupported'; reason: string } & ConditionBase);
 
 export interface SchemeSource {
   id: string;

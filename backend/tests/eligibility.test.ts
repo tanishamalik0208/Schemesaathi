@@ -50,4 +50,41 @@ describe('eligibility engine', () => {
     expect(evaluateCondition(delhiOnly, { state: 'Punjab' }).status).toBe('FAIL');
     expect(evaluateCondition(allIndia, {}).status).toBe('UNKNOWN');
   });
+
+  it('evaluates occupation, education and boolean conditions', () => {
+    const occupation: Condition = {
+      type: 'occupation',
+      values: ['student', 'farmer'],
+      label: 'Occupation',
+    };
+    const education: Condition = {
+      type: 'education',
+      values: ['Graduate'],
+      label: 'Education',
+    };
+    const boolean: Condition = {
+      type: 'boolean',
+      field: 'isBpl',
+      value: true,
+      label: 'BPL status',
+    };
+
+    expect(evaluateCondition(occupation, { occupation: 'student' }).status).toBe('PASS');
+    expect(evaluateCondition(occupation, { occupation: 'employed' }).status).toBe('FAIL');
+    expect(evaluateCondition(education, { education: 'Graduate' }).status).toBe('PASS');
+    expect(evaluateCondition(education, {}).status).toBe('UNKNOWN');
+    expect(evaluateCondition(boolean, { isBpl: true }).status).toBe('PASS');
+    expect(evaluateCondition(boolean, { isBpl: false }).status).toBe('FAIL');
+  });
+
+  it('returns UNKNOWN for unsupported conditions without inventing eligibility', () => {
+    const unsupported: Condition = {
+      type: 'unsupported',
+      label: 'Future condition',
+      reason: 'This condition is unsupported.',
+    };
+
+    expect(evaluateCondition(unsupported, {}).status).toBe('UNKNOWN');
+    expect(evaluateProfile(unsupported, {}).overall).toBe('UNKNOWN');
+  });
 });

@@ -7,6 +7,17 @@ import type { Condition, Scheme, SchemeSource } from '../types/scheme.js';
 const disclaimer = 'SchemeSaathi provides informational guidance only. Confirm details with the relevant authority.';
 
 export function adaptCondition(condition: SharedCondition): Condition {
+  try {
+    return adaptKnownCondition(condition);
+  } catch (error) {
+    if (error instanceof UnhandledConditionError) {
+      return adaptUnsupportedCondition(error.value);
+    }
+    throw error;
+  }
+}
+
+function adaptKnownCondition(condition: SharedCondition): Condition {
   const sourceIds = [...condition.sourceIds];
   switch (condition.type) {
     case 'age':
@@ -29,8 +40,34 @@ export function adaptCondition(condition: SharedCondition): Condition {
   }
 }
 
+class UnhandledConditionError extends Error {
+  constructor(readonly value: unknown) {
+    super('Unhandled scheme condition');
+    this.name = 'UnhandledConditionError';
+  }
+}
+
 function assertNever(value: never): never {
-  throw new Error(`Unhandled scheme condition type: ${JSON.stringify(value)}`);
+  throw new UnhandledConditionError(value);
+}
+
+function adaptUnsupportedCondition(value: unknown): Condition {
+  const record = isRecord(value) ? value : {};
+  const type = typeof record.type === 'string' ? record.type : 'unknown';
+  return {
+    type: 'unsupported',
+    label: typeof record.label === 'string' ? record.label : 'Unsupported eligibility condition',
+    sourceIds: getSourceIds(record.sourceIds),
+    reason: `This eligibility condition type (${type}) is not supported by the current evaluation engine.`,
+  };
+}
+
+function getSourceIds(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export function adaptScheme(source: SharedScheme): Scheme {
