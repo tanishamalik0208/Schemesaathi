@@ -2,12 +2,12 @@
 
 ## Repository Audit
 
-- Root package: npm workspaces contain only `frontend` and `backend`.
+- Root package: npm workspaces include `frontend`, `backend`, and `packages/scheme-data`.
 - Root package-lock: npm lockfile is present.
 - Backend package: TypeScript ESM, `tsc`, Vitest, and ESLint.
 - Frontend package: TypeScript ESM, Vite, Vitest, and React.
 - Shared TypeScript base: strict mode, ES2022 target, JSON module resolution.
-- Existing backend data: `backend/src/data/schemes.json` is cast to the backend `Scheme` type.
+- Existing backend data: `backend/src/data/schemes.json` is retained as a legacy fixture but the default repository now imports `@schemesaathi/scheme-data`.
 - Existing backend eligibility engine: supports `age`, `income`, `state`, `occupation`, `education`, `boolean`, `AND`, and `OR`.
 - Existing frontend contract: optional fields, legacy names, and a limited verification status.
 
@@ -60,7 +60,7 @@ The package condition model is directly compatible with the existing backend eng
 - Boolean field equality
 - Nested `AND` / `OR`
 
-The package uses `sourceIds` to trace each condition. Existing backend conditions do not contain source IDs, so an adapter should remove package-only traceability fields when converting to the backend contract.
+The package uses `sourceIds` to trace each condition. The backend adapter preserves them on conditions as optional metadata.
 
 Manual review remains explicit:
 
@@ -71,25 +71,23 @@ Manual review remains explicit:
 
 - Field-name differences remain (`applicationUrl` vs `officialApplicationUrl`; `status` vs `schemeStatus`).
 - The existing frontend contract does not expose `applicationWindow` or `applicationAvailability`.
-- Existing API response types are shared contracts and were not changed.
-- The root workspace does not include `packages/scheme-data`. Adding it to root npm workspaces would require changing a prohibited root file.
+- Existing API response types remain compatible because the added fields are optional.
+- The root workspace now includes `packages/scheme-data`, and the backend depends on the workspace package.
 
-## Proposed Integration Changes
+## Integration Changes
 
-Anshul's backend should:
+The backend integration:
 
-- Add a package import only after root workspace configuration is approved.
-- Convert package records to the existing backend API shape.
-- Keep `Condition` structure unchanged.
-- Remove package-only `sourceIds` from backend conditions, or add a separate source map.
-- Preserve `manualChecks` and `evaluationMode`.
+- Imports the shared package through `@schemesaathi/scheme-data`.
+- Uses a typed adapter to map package fields to the existing backend API shape.
+- Preserves condition `sourceIds`, full source metadata, manual review fields, operational status, and unknown fields.
+- Maps package `schemeStatus` to the existing `status` label while preserving the exact package value separately.
 
-Tanisha's frontend should:
+Tanisha's frontend:
 
-- Continue consuming the existing API shape.
-- Add optional fields only when the backend explicitly exposes them.
-- Display `applicationWindow` and `applicationAvailability` separately from `schemeStatus`.
-- Preserve existing demo/needs-review behavior.
+- Continues consuming the existing API shape.
+- Does not need a change for scheme, category, state, eligibility, or comparison requests because the existing `location` query alias is accepted by the backend.
+- Requires coordination before switching profile extraction from mock mode to `/api/profile/extract`; that frontend change was intentionally left untouched.
 
 ## Validation
 
@@ -123,4 +121,4 @@ The package validates:
 - Typecheck: passed (`tsc -p tsconfig.json --noEmit`)
 - Tests: passed (13 tests in 1 test file)
 
-No root scripts or root workspace configuration were changed.
+The root scripts now build, test, and typecheck the shared package before/alongside backend and frontend workspaces.

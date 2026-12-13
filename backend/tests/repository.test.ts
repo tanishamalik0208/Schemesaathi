@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { schemes as sharedSchemes } from '@schemesaathi/scheme-data';
 import { JsonSchemeRepository } from '../src/repositories/jsonSchemeRepository.js';
 import type { Condition, Scheme } from '../src/types/scheme.js';
 
@@ -32,6 +33,26 @@ function matchingIds(schemes: Scheme[], state: string): string[] {
 }
 
 describe('JSON scheme repository state filtering', () => {
+  it('loads and adapts the shared verified dataset by default', () => {
+    const repository = new JsonSchemeRepository();
+    expect(repository.getAll()).toHaveLength(sharedSchemes.length);
+    expect(repository.getAll().map((scheme) => scheme.id)).toEqual(sharedSchemes.map((scheme) => scheme.id));
+
+    const source = sharedSchemes[0];
+    const adapted = repository.findById(source.id);
+    expect(adapted).toMatchObject({
+      id: source.id,
+      name: source.name,
+      department: source.department,
+      documents: source.requiredDocuments,
+      applicationProcess: source.applicationSteps,
+      applicationUrl: source.officialApplicationUrl,
+      schemeStatus: source.schemeStatus,
+      sources: source.sources,
+    });
+    expect(adapted?.eligibility.sourceIds).toEqual(source.eligibility.sourceIds);
+  });
+
   it('requires all state conditions in AND groups while ignoring non-state conditions', () => {
     const schemes = [
       makeScheme('delhi-and-age', {
