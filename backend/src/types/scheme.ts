@@ -55,7 +55,7 @@ export interface Scheme {
     lastCheckedAt: string;
     sources: { title: string; url: string; checkedAt: string }[];
   };
-  status: 'Active' | 'Limited / review';
+  status: 'Active' | 'Limited / review' | 'Closed' | 'Unknown';
   lastCheckedAt: string;
   disclaimer: string;
   geographicalCoverage?: 'Delhi' | 'All India';

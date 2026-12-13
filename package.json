@@ -10,7 +10,7 @@
     "build": "npm run build --workspace @schemesaathi/scheme-data && npm run build --workspace backend && npm run build --workspace frontend",
     "test": "npm run test --workspace @schemesaathi/scheme-data && npm run test --workspace backend && npm run test --workspace frontend",
     "lint": "npm run lint --workspace backend && npm run lint --workspace frontend",
-    "typecheck": "npm run typecheck --workspace @schemesaathi/scheme-data && npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
+    "typecheck": "npm run build --workspace @schemesaathi/scheme-data && npm run typecheck --workspace @schemesaathi/scheme-data && npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { schemes as sharedSchemes } from '@schemesaathi/scheme-data';
+import { adaptScheme } from '../src/adapters/schemeDataAdapter.js';
 import { JsonSchemeRepository } from '../src/repositories/jsonSchemeRepository.js';
 import type { Condition, Scheme } from '../src/types/scheme.js';
 
@@ -51,6 +52,35 @@ describe('JSON scheme repository state filtering', () => {
       sources: source.sources,
     });
     expect(adapted?.eligibility.sourceIds).toEqual(source.eligibility.sourceIds);
+  });
+
+  it('preserves nested condition sourceIds and full source metadata', () => {
+    const source = structuredClone(sharedSchemes[0]);
+    const adapted = adaptScheme(source);
+
+    expect(adapted.eligibility.sourceIds).toEqual(source.eligibility.sourceIds);
+    expect(adapted.eligibility.type).toBe('AND');
+    if (adapted.eligibility.type === 'AND') {
+      expect(adapted.eligibility.conditions.map((condition) => condition.sourceIds))
+        .toEqual(source.eligibility.type === 'AND'
+          ? source.eligibility.conditions.map((condition) => condition.sourceIds)
+          : []);
+    }
+    expect(adapted.sources).toEqual(source.sources);
+  });
+
+  it.each([
+    ['active', 'Active'],
+    ['limited_or_review', 'Limited / review'],
+    ['closed', 'Closed'],
+    ['unknown', 'Unknown'],
+  ] as const)('maps %s schemeStatus to %s display status', (schemeStatus, displayStatus) => {
+    const source = structuredClone(sharedSchemes[0]);
+    source.schemeStatus = schemeStatus;
+    const adapted = adaptScheme(source);
+
+    expect(adapted.schemeStatus).toBe(schemeStatus);
+    expect(adapted.status).toBe(displayStatus);
   });
 
   it('requires all state conditions in AND groups while ignoring non-state conditions', () => {

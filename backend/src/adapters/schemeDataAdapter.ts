@@ -24,12 +24,18 @@ export function adaptCondition(condition: SharedCondition): Condition {
         sourceIds,
         conditions: condition.conditions.map(adaptCondition),
       };
+    default:
+      return assertNever(condition);
   }
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unhandled scheme condition type: ${JSON.stringify(value)}`);
 }
 
 export function adaptScheme(source: SharedScheme): Scheme {
   const sources: SchemeSource[] = source.sources.map((item) => ({ ...item }));
-  const status = source.schemeStatus === 'active' ? 'Active' : 'Limited / review';
+  const status = mapDisplayStatus(source.schemeStatus);
 
   return {
     id: source.id,
@@ -62,4 +68,19 @@ export function adaptScheme(source: SharedScheme): Scheme {
     unknownFields: [...source.unknownFields],
     sources,
   };
+}
+
+function mapDisplayStatus(status: SharedScheme['schemeStatus']): Scheme['status'] {
+  switch (status) {
+    case 'active':
+      return 'Active';
+    case 'limited_or_review':
+      return 'Limited / review';
+    case 'closed':
+      return 'Closed';
+    case 'unknown':
+      return 'Unknown';
+    default:
+      return assertNever(status);
+  }
 }
